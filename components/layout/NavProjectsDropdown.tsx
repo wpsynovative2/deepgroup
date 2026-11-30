@@ -100,7 +100,6 @@ export function NavProjectsDropdown({ stations, categories, active }: Props) {
                     <span className="flex items-center gap-2.5">
                       <TrainFront className="size-4 text-gold-500" aria-hidden /> {s.name}
                     </span>
-                    <span className="rounded-full bg-surface px-2 text-xs text-muted group-hover:bg-white">{s.count}</span>
                   </Link>
                 </li>
               ))}
@@ -121,10 +120,8 @@ export function NavProjectsDropdown({ stations, categories, active }: Props) {
                       <span className="flex items-center gap-2.5">
                         <I className="size-4 text-gold-500" aria-hidden /> {CAT_LABEL[c.slug]}
                       </span>
-                      {c.comingSoon ? (
+                      {c.comingSoon && (
                         <span className="rounded-full bg-gold-100 px-2 text-[0.65rem] font-semibold text-gold-600">Soon</span>
-                      ) : (
-                        <span className="rounded-full bg-surface px-2 text-xs text-muted group-hover:bg-white">{c.count}</span>
                       )}
                     </Link>
                   </li>

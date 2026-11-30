@@ -34,7 +34,6 @@ export type FilterState = {
   config?: string[];
   budget?: BudgetBand;
   possession?: string;
-  rera?: boolean;
   q?: string;
   sort?: SortKey;
 };
@@ -50,7 +49,6 @@ export function parseFilters(sp: URLSearchParams): FilterState {
     config: list("config"),
     budget: (sp.get("budget") as BudgetBand) ?? undefined,
     possession: sp.get("possession") ?? undefined,
-    rera: sp.get("rera") === "1" || undefined,
     q: sp.get("q") ?? undefined,
     sort: (sp.get("sort") as SortKey) ?? undefined,
   };
@@ -59,11 +57,10 @@ export function parseFilters(sp: URLSearchParams): FilterState {
 export function serializeFilters(f: FilterState) {
   const sp = new URLSearchParams();
   for (const [k, v] of Object.entries(f)) {
-    if (v === undefined || v === "" || v === false) continue;
+    if (v === undefined || v === "") continue;
     if (Array.isArray(v)) {
       if (v.length) sp.set(k, v.join(","));
-    } else if (v === true) sp.set(k, "1");
-    else if (!(k === "sort" && v === "featured")) sp.set(k, String(v));
+    } else if (!(k === "sort" && v === "featured")) sp.set(k, v);
   }
   return sp.toString();
 }
@@ -76,7 +73,6 @@ export function countActive(f: FilterState) {
     (f.config?.length ?? 0) +
     (f.budget ? 1 : 0) +
     (f.possession ? 1 : 0) +
-    (f.rera ? 1 : 0) +
     (f.q ? 1 : 0)
   );
 }
@@ -89,7 +85,6 @@ function matches(p: ProjectSummary, f: FilterState, skip?: keyof FilterState) {
   if (skip !== "budget" && f.budget && !BUDGETS.find((b) => b.value === f.budget)?.test(p.priceMin)) return false;
   if (skip !== "possession" && f.possession && !POSSESSIONS.find((x) => x.value === f.possession)?.test(p))
     return false;
-  if (skip !== "rera" && f.rera && !p.rera) return false;
   if (skip !== "q" && f.q) {
     const q = f.q.toLowerCase();
     if (!p.name.toLowerCase().includes(q) && !p.locality.toLowerCase().includes(q)) return false;

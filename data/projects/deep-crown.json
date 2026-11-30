@@ -48,7 +48,7 @@
       { "src": "/images/projects/deep-crown/specs.jpg", "alt": "Deep Crown specifications", "kind": "interior" }
     ],
     "floorPlans": [],
-    "panorama": { "src": "/images/projects/deep-crown/panorama-6144.jpg", "srcSmall": "/images/projects/deep-crown/panorama-4096.jpg", "poster": "/images/projects/deep-crown/panorama-poster.jpg", "alt": "360° aerial drone view of Deep Crown and its surroundings in Chakradhar Nagar, Nalasopara West" }
+    "panorama": { "src": "/images/projects/deep-crown/panorama-6144.jpg", "srcSmall": "/images/projects/deep-crown/panorama-4096.jpg", "poster": "/images/projects/deep-crown/panorama-poster.jpg", "alt": "360° aerial drone view of Deep Crown and its surroundings in Chakradhar Nagar, Nalasopara West", "marker": { "yaw": -2.3, "pitch": -16.8 } }
   },
   "brochure": "/brochures/deep-crown.pdf",
   "bookingPhone": "+91 86001 00066",

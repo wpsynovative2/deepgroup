@@ -68,13 +68,13 @@ export function MobileNav({ nav, stations, categories, isActivePath }: Props) {
                       <p className="mt-1 text-xs font-semibold text-gold-600">By station</p>
                       {stations.map((s) => (
                         <Link key={s.slug} href={`/projects/station/${s.slug}`} className="flex min-h-11 items-center justify-between text-ink">
-                          {s.name} <span className="text-sm text-muted">{s.count}</span>
+                          {s.name}
                         </Link>
                       ))}
                       <p className="mt-3 text-xs font-semibold text-gold-600">By type</p>
                       {categories.map((c) => (
                         <Link key={c.slug} href={`/projects/type/${c.slug}`} className="flex min-h-11 items-center justify-between text-ink">
-                          {CAT_LABEL[c.slug]} <span className="text-sm text-muted">{c.comingSoon ? "Coming soon" : c.count}</span>
+                          {CAT_LABEL[c.slug]} {c.comingSoon && <span className="text-sm text-muted">Coming soon</span>}
                         </Link>
                       ))}
                       <Link href="/projects" className="mb-4 flex min-h-11 items-center font-medium text-brand-700">

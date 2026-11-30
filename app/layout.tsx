@@ -5,6 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { LeadModalProvider } from "@/components/forms/LeadModalProvider";
 import { RevealObserver } from "@/components/decor/RevealObserver";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main">{children}</main>
           <Footer />
           <MobileActionBar phoneHref={site.phoneHref} whatsapp={site.whatsapp} />
+          <WhatsAppFab whatsapp={site.whatsapp} />
         </LeadModalProvider>
         <RevealObserver />
       </body>

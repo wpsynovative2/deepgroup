@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChevronDown, Search, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import type { Category, ProjectSummary, StationOption, Status } from "@/types";
 import {
   BUDGETS, POSSESSIONS, SORTS, applyFilters, countActive, getConfigOptions, getFacetCounts, parseFilters, serializeFilters,
@@ -141,14 +141,6 @@ export function ProjectExplorer({ projects, stations, lock }: Props) {
           placeholder="Any time"
         />
       </div>
-
-      <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-line bg-white px-4 py-3">
-        <span className="flex items-center gap-2 text-sm font-medium">
-          <ShieldCheck className="size-4 text-gold-500" aria-hidden /> MahaRERA registered only
-        </span>
-        <input type="checkbox" role="switch" checked={Boolean(f.rera)} onChange={(e) => update({ ...f, rera: e.target.checked || undefined })} className="peer sr-only" />
-        <span className="relative h-6 w-11 rounded-full bg-line transition peer-checked:bg-brand-700 peer-focus-visible:ring-2 peer-focus-visible:ring-gold-500 after:absolute after:top-1 after:left-1 after:size-4 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5" />
-      </label>
     </div>
   );
 
@@ -159,7 +151,6 @@ export function ProjectExplorer({ projects, stations, lock }: Props) {
     ...(f.config ?? []).map((c) => ({ label: c, remove: () => toggle("config", c) })),
     ...(f.budget ? [{ label: BUDGETS.find((b) => b.value === f.budget)?.label ?? "", remove: () => update({ ...f, budget: undefined }) }] : []),
     ...(f.possession ? [{ label: `Possession: ${POSSESSIONS.find((x) => x.value === f.possession)?.label}`, remove: () => update({ ...f, possession: undefined }) }] : []),
-    ...(f.rera ? [{ label: "RERA registered", remove: () => update({ ...f, rera: undefined }) }] : []),
     ...(f.q ? [{ label: `“${f.q}”`, remove: () => update({ ...f, q: undefined }) }] : []),
   ];
 

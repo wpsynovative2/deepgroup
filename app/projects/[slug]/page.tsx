@@ -77,7 +77,15 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               <p className="-mt-4 mb-6 max-w-2xl text-muted">
                 See {p.name} and its neighbourhood from above. Drag to look around, or go full screen.
               </p>
-              <PanoramaViewer src={pano.src} srcSmall={pano.srcSmall} poster={pano.poster} alt={pano.alt} yaw={pano.yaw} pitch={pano.pitch} />
+              <PanoramaViewer
+                src={pano.src}
+                srcSmall={pano.srcSmall}
+                poster={pano.poster}
+                alt={pano.alt}
+                yaw={pano.yaw}
+                pitch={pano.pitch}
+                marker={pano.marker && { yaw: pano.marker.yaw, pitch: pano.marker.pitch, label: pano.marker.label ?? p.name }}
+              />
             </section>
           ) : null}
           {p.images.gallery.length ? (

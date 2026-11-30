@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LoaderCircle, Maximize2, Minimize2, Pause, Play, Rotate3d, ZoomIn, ZoomOut } from "lucide-react";
+import { LoaderCircle, MapPin, Maximize2, Minimize2, Pause, Play, Rotate3d, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+type Marker = { yaw: number; pitch: number; label: string };
 
 type Props = {
   /** Desktop-size equirectangular image (2:1). */
@@ -15,7 +17,29 @@ type Props = {
   /** Opening view, in degrees. */
   yaw?: number;
   pitch?: number;
+  /** Labelled callout pinned to a point of the panorama (degrees, like the opening view). */
+  marker?: Marker;
 };
+
+/** The poster is a flat 120°-wide, 16:9 crop centred on the opening view (scripts/generate-panoramas.mjs). */
+const POSTER_SPAN_X = 120;
+const POSTER_SPAN_Y = (POSTER_SPAN_X * 9) / 16;
+
+/** Pin whose dot sits on the anchor point: place it by translating its wrapper to that point. */
+function Callout({ label }: { label: string }) {
+  return (
+    <span className="flex -translate-x-1/2 translate-y-[calc(-100%+6px)] flex-col items-center drop-shadow-lg">
+      <span className="flex items-center gap-1.5 rounded-full bg-white py-1.5 pr-3.5 pl-2.5 text-xs font-semibold whitespace-nowrap text-brand-700 sm:text-sm">
+        <MapPin className="size-4 text-gold-500" aria-hidden /> {label}
+      </span>
+      <span className="h-7 w-0.5 bg-white sm:h-10" />
+      <span className="relative grid size-3 place-items-center">
+        <span className="absolute size-7 animate-ping rounded-full bg-white/60 motion-reduce:hidden" />
+        <span className="size-3 rounded-full border-2 border-white bg-gold-500" />
+      </span>
+    </span>
+  );
+}
 
 /**
  * Click-to-load 360° viewer. Until the visitor asks for it, only a flat poster is shown, so the
@@ -23,26 +47,60 @@ type Props = {
  * whose fragment shader maps each pixel's view ray to the equirectangular image, so no 3D
  * library is needed.
  */
-export function PanoramaViewer({ src, srcSmall, poster, alt, yaw = 0, pitch = -20 }: Props) {
+export function PanoramaViewer({ src, srcSmall, poster, alt, yaw = 0, pitch = -20, marker }: Props) {
   const [active, setActive] = useState(false);
+
+  // Where the marker falls on the poster, as a fraction of the poster image.
+  const onPoster = marker && {
+    x: 0.5 + (((marker.yaw - yaw + 540) % 360) - 180) / POSTER_SPAN_X,
+    y: 0.5 - (marker.pitch - pitch) / POSTER_SPAN_Y,
+  };
+  const posterMarker =
+    marker && onPoster && onPoster.x > 0 && onPoster.x < 1 && onPoster.y > 0 && onPoster.y < 1 ? { ...onPoster, label: marker.label } : null;
 
   return (
     <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-brand-900 sm:aspect-[16/9]" data-reveal>
       {active ? (
-        <Viewer src={src} srcSmall={srcSmall} poster={poster} alt={alt} yaw={yaw} pitch={pitch} />
+        <Viewer src={src} srcSmall={srcSmall} poster={poster} alt={alt} yaw={yaw} pitch={pitch} marker={marker} />
       ) : (
         <button type="button" onClick={() => setActive(true)} className="group absolute inset-0 size-full" aria-label={`Open 360° view: ${alt}`}>
-          <Image src={poster} alt={alt} fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
-          <span className="absolute inset-0 bg-gradient-to-t from-brand-900/70 via-brand-900/10 to-transparent" />
-          <span className="absolute top-1/2 left-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center">
-            <span className="absolute size-24 animate-ping rounded-full bg-white/25" />
-            <span className="relative grid size-20 place-items-center rounded-full bg-white/90 text-brand-700 shadow-xl backdrop-blur transition group-hover:scale-110">
-              <Rotate3d className="size-9" strokeWidth={1.5} aria-hidden />
+          <span className="absolute inset-0 transition-transform duration-[1.2s] group-hover:scale-105">
+            <Image src={poster} alt={alt} fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
+            <span
+              className={cn(
+                "absolute inset-0",
+                posterMarker
+                  ? "bg-gradient-to-b from-brand-900/50 via-transparent to-transparent"
+                  : "bg-gradient-to-t from-brand-900/70 via-brand-900/10 to-transparent",
+              )}
+            />
+            {posterMarker ? (
+              // A 16:9 box covering the frame exactly as the object-cover poster does (the frame is never wider than 16:9).
+              <span aria-hidden className="absolute top-1/2 left-1/2 aspect-[16/9] h-full -translate-x-1/2 -translate-y-1/2">
+                <span className="absolute" style={{ left: `${posterMarker.x * 100}%`, top: `${posterMarker.y * 100}%` }}>
+                  <Callout label={posterMarker.label} />
+                </span>
+              </span>
+            ) : null}
+          </span>
+          {posterMarker ? (
+            // The callout sits low in the frame, so the call to action moves out of its way.
+            <span className="absolute top-4 left-4 flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium whitespace-nowrap text-brand-700 shadow-lg transition group-hover:bg-brand-700 group-hover:text-white">
+              <Rotate3d className="size-4" aria-hidden /> Explore the 360° view
             </span>
-          </span>
-          <span className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-medium whitespace-nowrap text-brand-700 shadow-lg transition group-hover:bg-brand-700 group-hover:text-white">
-            Explore the 360° view
-          </span>
+          ) : (
+            <>
+              <span className="absolute top-1/2 left-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center">
+                <span className="absolute size-24 animate-ping rounded-full bg-white/25" />
+                <span className="relative grid size-20 place-items-center rounded-full bg-white/90 text-brand-700 shadow-xl backdrop-blur transition group-hover:scale-110">
+                  <Rotate3d className="size-9" strokeWidth={1.5} aria-hidden />
+                </span>
+              </span>
+              <span className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-medium whitespace-nowrap text-brand-700 shadow-lg transition group-hover:bg-brand-700 group-hover:text-white">
+                Explore the 360° view
+              </span>
+            </>
+          )}
         </button>
       )}
     </div>
@@ -80,9 +138,12 @@ void main() {
 
 type Cam = { yaw: number; pitch: number; fov: number };
 
-function Viewer({ src, srcSmall, poster, alt, yaw, pitch }: Required<Props>) {
+function Viewer({ src, srcSmall, poster, alt, yaw, pitch, marker }: Required<Omit<Props, "marker">> & Pick<Props, "marker">) {
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const markerRef = useRef<HTMLDivElement>(null);
+  const markerYaw = marker?.yaw;
+  const markerPitch = marker?.pitch;
   const cam = useRef<Cam>({ yaw: yaw * DEG, pitch: pitch * DEG, fov: FOV_DEFAULT });
   const dirty = useRef(true);
   const autoRef = useRef(false);
@@ -226,6 +287,31 @@ function Viewer({ src, srcSmall, poster, alt, yaw, pitch }: Required<Props>) {
     });
     io.observe(box);
 
+    // Project the marker's direction onto the screen: the inverse of the fragment shader's mapping.
+    const placeMarker = () => {
+      const el = markerRef.current;
+      if (!el || markerYaw === undefined || markerPitch === undefined) return;
+      const c = cam.current;
+      const lon = markerYaw * DEG - c.yaw;
+      const lat = markerPitch * DEG;
+      const dx = Math.cos(lat) * Math.sin(lon);
+      const dy = Math.sin(lat);
+      const dz = -Math.cos(lat) * Math.cos(lon);
+      const cp = Math.cos(c.pitch);
+      const sp = Math.sin(c.pitch);
+      const y = dy * cp + dz * sp;
+      const z = dz * cp - dy * sp;
+      if (z > -0.05) {
+        el.style.visibility = "hidden"; // behind the camera
+        return;
+      }
+      const scale = canvas.clientHeight / 2 / Math.tan(c.fov / 2);
+      const sx = canvas.clientWidth / 2 + (dx / -z) * scale;
+      const sy = canvas.clientHeight / 2 - (y / -z) * scale;
+      el.style.visibility = "visible";
+      el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
+    };
+
     let raf = 0;
     let last = 0;
     const frame = (t: number) => {
@@ -246,6 +332,7 @@ function Viewer({ src, srcSmall, poster, alt, yaw, pitch }: Required<Props>) {
         gl.uniform1f(u.pitch, c.pitch);
         gl.uniform1f(u.f, Math.tan(c.fov / 2));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
+        placeMarker();
       }
       raf = requestAnimationFrame(frame);
     };
@@ -277,7 +364,7 @@ function Viewer({ src, srcSmall, poster, alt, yaw, pitch }: Required<Props>) {
       gl.deleteBuffer(buffer);
       gl.deleteProgram(prog);
     };
-  }, [src, srcSmall, setAutoRotate]);
+  }, [src, srcSmall, setAutoRotate, markerYaw, markerPitch]);
 
   // ---- Pointer: drag to look, pinch to zoom ----
   useEffect(() => {
@@ -393,7 +480,7 @@ function Viewer({ src, srcSmall, poster, alt, yaw, pitch }: Required<Props>) {
     <div
       ref={boxRef}
       data-pano-expanded={cssExpanded || undefined}
-      className={cn("bg-brand-900", cssExpanded ? "fixed inset-0 z-[100]" : "absolute inset-0")}
+      className={cn("overflow-hidden bg-brand-900", cssExpanded ? "fixed inset-0 z-[100]" : "absolute inset-0")}
     >
       <canvas
         ref={canvasRef}
@@ -407,6 +494,20 @@ function Viewer({ src, srcSmall, poster, alt, yaw, pitch }: Required<Props>) {
           isExpanded ? "touch-none" : "touch-pan-y",
         )}
       />
+
+      {marker ? (
+        // Positioned by the render loop; pointer-events-none so a drag that starts on it still turns the view.
+        <div
+          ref={markerRef}
+          aria-hidden
+          className={cn(
+            "pointer-events-none invisible absolute top-0 left-0 transition-opacity duration-500",
+            status === "ready" ? "opacity-100" : "opacity-0",
+          )}
+        >
+          <Callout label={marker.label} />
+        </div>
+      ) : null}
 
       {status !== "ready" ? (
         <div className="absolute inset-0">

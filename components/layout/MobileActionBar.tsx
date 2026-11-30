@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { MessageSquareText, Phone } from "lucide-react";
 import { useLeadModal } from "@/components/forms/LeadModalProvider";
 import { WhatsAppIcon } from "@/components/decor/SocialIcons";
+import { whatsappHref } from "./WhatsAppFab";
 
 export function MobileActionBar({ phoneHref, whatsapp }: { phoneHref: string; whatsapp: string }) {
   const { openLeadModal } = useLeadModal();
@@ -15,7 +16,7 @@ export function MobileActionBar({ phoneHref, whatsapp }: { phoneHref: string; wh
         <Phone className="size-5" aria-hidden /> Call
       </a>
       <a
-        href={`https://wa.me/${whatsapp}?text=${encodeURIComponent("Hi Deep Group, I'd like to know more about your projects.")}`}
+        href={whatsappHref(whatsapp)}
         target="_blank"
         rel="noopener noreferrer"
         className={`${cell} text-[#1f8a4c]`}

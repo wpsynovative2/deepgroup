@@ -11,7 +11,7 @@ import { CountUp } from "@/components/decor/CountUp";
 import { Wave } from "@/components/decor/Wave";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getPage, getPageSeo, getSite } from "@/lib/data/content";
-import { getAllProjects } from "@/lib/data/projects";
+import { getAllProjects, getOngoingCount } from "@/lib/data/projects";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { graph } from "@/lib/seo/jsonld";
 import { cn, siteUrl } from "@/lib/utils";
@@ -64,7 +64,8 @@ export default function AboutPage() {
               {about.stats.map((s, i) => (
                 <div key={s.label} className="rounded-2xl border border-line bg-cream p-5" data-reveal style={{ "--d": i * 90 } as React.CSSProperties}>
                   <dd className="font-display text-4xl text-brand-700">
-                    <CountUp value={s.value} suffix={s.suffix} />
+                    {/* "ongoing" in about.json is counted from the project files. */}
+                    <CountUp value={typeof s.value === "number" ? s.value : getOngoingCount()} suffix={s.suffix} />
                   </dd>
                   <dt className="text-sm text-muted">{s.label}</dt>
                 </div>

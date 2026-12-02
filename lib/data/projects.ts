@@ -25,6 +25,10 @@ export const getAllProjects = cache((): Project[] =>
 
 export const getProjectBySlug = (slug: string) => getAllProjects().find((p) => p.slug === slug);
 
+/** Every project with status "ongoing", including those listed by name only in data/legacy.json. */
+export const getOngoingCount = () =>
+  getAllProjects().filter((p) => p.status === "ongoing").length + getLegacy().filter((l) => l.status === "ongoing").length;
+
 export const getFeaturedProjects = (limit = 6) => getAllProjects().filter((p) => p.featured).slice(0, limit);
 
 export function getRelatedProjects(p: Project, limit = 3) {

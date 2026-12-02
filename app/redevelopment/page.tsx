@@ -43,7 +43,7 @@ export default function RedevelopmentPage() {
         accent={r.hero.titleAccent}
         subtitle={r.hero.subtitle}
         crumbs={[{ name: "Redevelopment", href: "/redevelopment" }]}
-        image={{ src: "/images/redevelopment/tower.jpg", alt: "" }}
+        image={{ src: "/images/projects/deep-vaibhav/elevation.webp", alt: "", cutout: true }}
       >
         <ButtonLink href="#feasibility" size="lg">
           {r.hero.cta} <ArrowRight className="size-4" aria-hidden />

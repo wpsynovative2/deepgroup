@@ -54,7 +54,7 @@ export function buildLlmsFullTxt() {
       `- Price: ${p.price.display}; possession: ${possessionLabel(p.status, p.possession)}`,
       `- MahaRERA: ${p.rera?.map((r) => `${r.number} (${r.phase})`).join(", ") ?? "details on request"}`,
       "- Configurations:",
-      ...p.units.map((u) => `  - ${u.label}${u.carpetAreaSqft ? `: ${u.carpetAreaSqft[0]}–${u.carpetAreaSqft[1]} sq ft carpet` : ""}${u.priceFrom ? `, from ${formatPrice(u.priceFrom)}` : ""}`),
+      ...p.units.map((u) => `  - ${u.label}${u.carpetAreaSqft ? `: ${u.carpetAreaSqft[0] === u.carpetAreaSqft[1] ? u.carpetAreaSqft[0] : `${u.carpetAreaSqft[0]}–${u.carpetAreaSqft[1]}`} sq ft carpet` : ""}${u.priceFrom ? `, from ${formatPrice(u.priceFrom)}` : ""}`),
       `- Amenities: ${p.amenities.map((a) => getAmenity(a)?.label ?? a).join(", ")}`,
       `- Connectivity: ${p.connectivity.map((c) => `${c.place} (${c.distance})`).join(", ")}`,
       ...(p.faqs.length ? ["- FAQs:", ...p.faqs.map((f) => `  - Q: ${f.q} A: ${f.a}`)] : []),

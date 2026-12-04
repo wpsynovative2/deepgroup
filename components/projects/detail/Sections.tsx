@@ -83,7 +83,9 @@ export function ConfigurationTable({ p }: { p: Project }) {
                 <dt className="text-muted">Carpet area</dt>
                 <dd className="mt-0.5 font-medium text-ink">
                   {u.carpetAreaSqft
-                    ? `${u.carpetAreaSqft[0].toLocaleString("en-IN")}–${u.carpetAreaSqft[1].toLocaleString("en-IN")} sq ft`
+                    ? u.carpetAreaSqft[0] === u.carpetAreaSqft[1]
+                      ? `${u.carpetAreaSqft[0].toLocaleString("en-IN")} sq ft`
+                      : `${u.carpetAreaSqft[0].toLocaleString("en-IN")}–${u.carpetAreaSqft[1].toLocaleString("en-IN")} sq ft`
                     : "On request"}
                 </dd>
               </div>

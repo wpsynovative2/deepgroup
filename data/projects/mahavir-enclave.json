@@ -18,7 +18,7 @@
     "mapQuery": "Carnival Cinema Evershine City Vasai East",
     "distanceFromStation": "10 min"
   },
-  "units": [{ "label": "1 BHK" }, { "label": "2 BHK" }],
+  "units": [{ "label": "1 BHK", "carpetAreaSqft": [430, 430] }, { "label": "2 BHK", "carpetAreaSqft": [643, 643] }],
   "price": { "display": "Price on request", "onRequest": true },
   "highlights": ["2 min to Dreams The Mall", "Vastu-compliant flats", "Terrace sky walk"],
   "amenities": ["sky-walk", "kids-play-area", "board-game", "swing", "sitouts", "open-gym", "yoga-deck", "jogging-track", "cctv", "power-backup", "stack-parking", "lift"],

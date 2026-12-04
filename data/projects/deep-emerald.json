@@ -18,7 +18,7 @@
     "mapQuery": "Patankar Road Nalasopara West",
     "distanceFromStation": "5 min walk"
   },
-  "units": [{ "label": "1 BHK" }, { "label": "2 BHK" }],
+  "units": [{ "label": "1 BHK", "carpetAreaSqft": [356, 356] }, { "label": "2 BHK", "carpetAreaSqft": [636, 636] }],
   "price": { "display": "Price on request", "onRequest": true },
   "highlights": ["5 min walk from station", "Rooftop star gazing point", "Shops on the ground floor"],
   "amenities": ["kids-play-area", "open-gym", "yoga-deck", "pergola", "star-gazing", "sitouts", "jogging-track", "indoor-games", "lift", "stack-parking", "power-backup", "shops"],

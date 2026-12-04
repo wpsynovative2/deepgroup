@@ -13,7 +13,7 @@ import { useSubmitLead } from "./useSubmitLead";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
-const ClientSchema = LeadSchema.pick({ fullName: true, mobile: true, email: true, project: true, unit: true, message: true, consent: true });
+const ClientSchema = LeadSchema.pick({ fullName: true, mobile: true, project: true, unit: true, message: true, consent: true });
 type In = z.input<typeof ClientSchema>;
 type Out = z.output<typeof ClientSchema>;
 
@@ -39,7 +39,7 @@ export function LeadForm({ projects, defaults, intent, source, submitLabel = "Bo
   } = useForm<In, unknown, Out>({
     resolver: zodResolver(ClientSchema),
     mode: "onTouched",
-    defaultValues: { fullName: "", mobile: "", email: "", project: defaults?.project ?? "", unit: defaults?.unit ?? "", message: defaults?.message ?? "" },
+    defaultValues: { fullName: "", mobile: "", project: defaults?.project ?? "", unit: defaults?.unit ?? "", message: defaults?.message ?? "" },
   });
 
   return (
@@ -60,15 +60,12 @@ export function LeadForm({ projects, defaults, intent, source, submitLabel = "Bo
           )}
         />
       </div>
-      <div className={cn("grid gap-4", !compact && "sm:grid-cols-2")}>
-        <Input label="Email" type="email" autoComplete="email" placeholder="you@example.com" error={errors.email?.message} {...register("email")} />
-        <SelectField
-          label="Interested in"
-          placeholder="Any project"
-          options={projects.map((p) => ({ value: p, label: p }))}
-          {...register("project")}
-        />
-      </div>
+      <SelectField
+        label="Interested in"
+        placeholder="Any project"
+        options={projects.map((p) => ({ value: p, label: p }))}
+        {...register("project")}
+      />
       {!compact ? <Textarea label="Message" placeholder="Tell us what you're looking for" error={errors.message?.message} {...register("message")} /> : null}
       <input type="hidden" {...register("unit")} />
       <Consent error={errors.consent?.message} {...register("consent")} />

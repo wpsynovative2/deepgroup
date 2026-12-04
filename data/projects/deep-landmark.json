@@ -20,7 +20,7 @@
     "mapQuery": "Gala Nagar Circle Achole Road Nallasopara East",
     "distanceFromStation": "900 m"
   },
-  "units": [{ "label": "1 BHK" }, { "label": "2 BHK" }],
+  "units": [{ "label": "1 BHK", "carpetAreaSqft": [415, 415] }, { "label": "2 BHK", "carpetAreaSqft": [696, 696] }],
   "price": { "display": "Price on request", "onRequest": true },
   "rera": [{ "number": "P99000055306", "phase": "Project", "qr": "/images/projects/deep-landmark/rera-qr.jpg" }],
   "highlights": ["900 m from station", "Big carpet-area 2 BHK", "Tower parking"],

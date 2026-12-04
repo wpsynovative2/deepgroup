@@ -19,7 +19,7 @@
     "pincode": "401208",
     "mapQuery": "Yashwant Smart City Gokhiware Vasai East 401208"
   },
-  "units": [{ "label": "1 BHK" }, { "label": "2 BHK" }],
+  "units": [{ "label": "1 BHK", "carpetAreaSqft": [444, 444] }, { "label": "2 BHK", "carpetAreaSqft": [617, 617] }],
   "price": { "display": "Price on request", "onRequest": true },
   "floors": "23 storeys",
   "highlights": ["Podium garden & gazebo", "Hi-tech gym", "EV charging points"],

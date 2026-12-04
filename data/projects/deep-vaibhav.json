@@ -21,7 +21,7 @@
     "mapQuery": "Achole Road Nallasopara East 401209",
     "distanceFromStation": "900 m"
   },
-  "units": [{ "label": "1 BHK" }, { "label": "2 BHK" }, { "label": "Jodi option" }],
+  "units": [{ "label": "1 BHK", "carpetAreaSqft": [431, 431] }, { "label": "2 BHK", "carpetAreaSqft": [546, 546] }, { "label": "Jodi option" }],
   "price": { "display": "Price on request", "onRequest": true },
   "floors": "G+22",
   "highlights": ["G+22 magnificent tower", "Wide balconies in each flat", "Rooftop terrace garden with lake view"],

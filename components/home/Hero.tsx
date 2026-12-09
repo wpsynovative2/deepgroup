@@ -12,6 +12,9 @@ type Props = { stations: StationOption[]; categories: Array<{ slug: string; coun
 
 export function Hero({ stations, categories, projectCount }: Props) {
   const { hero } = getPage("home");
+  // The last word gets its own span so the gold home theme can enlarge it; unstyled otherwise.
+  const accentWords = hero.titleAccent.trim().split(" ");
+  const accentLast = accentWords.pop();
   return (
     <section className="relative bg-white">
       <div className="relative flex min-h-[760px] flex-col overflow-hidden md:min-h-[860px] lg:h-[max(100svh,940px)] lg:max-h-[1040px]">
@@ -44,7 +47,9 @@ export function Hero({ stations, categories, projectCount }: Props) {
         <div className="container-x relative flex flex-col items-center pt-32 text-center md:pt-36">
           <h1 className="hero-rise text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]" style={{ "--d": 120 } as React.CSSProperties}>
             {hero.title}
-            <span className="mt-1 block font-script text-[1.25em] leading-[1.05] font-normal text-gold-600">{hero.titleAccent}</span>
+            <span className="mt-1 block font-script text-[1.25em] leading-[1.05] font-normal text-gold-600">
+              {accentWords.join(" ")} <span data-hero-last>{accentLast}</span>
+            </span>
           </h1>
           <p className="hero-rise mt-4 max-w-xl text-base font-medium text-ink/75 md:text-lg" style={{ "--d": 240 } as React.CSSProperties}>
             {hero.subtitle}

@@ -1,4 +1,6 @@
+import type { Viewport } from "next";
 import { Hero } from "@/components/home/Hero";
+import { HOME_THEME, HomeTheme } from "@/components/home/HomeTheme";
 import { Marquee } from "@/components/home/Marquee";
 import { AboutTeaser } from "@/components/home/AboutTeaser";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
@@ -24,6 +26,9 @@ export const metadata = buildMetadata({
   image: "/images/hero/hero.jpg",
 });
 
+// Mobile browser bar color follows the home page trial theme.
+export const viewport: Viewport = { themeColor: HOME_THEME === "gold" ? "#a65300" : "#650727" };
+
 export default function HomePage() {
   const home = getPage("home");
   const projects = getAllProjects();
@@ -33,6 +38,7 @@ export default function HomePage() {
 
   return (
     <>
+      <HomeTheme />
       <JsonLd data={graph(localBusinessLd(getSite()))} />
       <Hero
         stations={stations.map(({ slug, name, count }) => ({ slug, name, count }))}

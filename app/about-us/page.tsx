@@ -38,7 +38,7 @@ export default function AboutPage() {
         accent={about.hero.titleAccent}
         subtitle={about.hero.subtitle}
         crumbs={[{ name: "About us", href: "/about-us" }]}
-        image={{ src: "/images/projects/deep-crown/elevation.webp", alt: "", cutout: true }}
+        image={{ src: "/images/about/towers-portrait.jpg", alt: "Deep Group towers rising above the pool deck", fill: true }}
       />
 
       {/* Story + stats */}

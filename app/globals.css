@@ -80,6 +80,7 @@
     line-height: 1.15;
     letter-spacing: -0.01em;
     text-wrap: balance;
+    text-transform: capitalize;
   }
   p { text-wrap: pretty; }
   :focus-visible {

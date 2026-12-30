@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Clock, Store, Building2, TrainFront } from "lucide-react";
 import { ListingTemplate } from "@/components/projects/ListingTemplate";
@@ -60,7 +59,7 @@ export default async function TypePage({ params }: PageProps<"/projects/type/[ca
       projects={getProjectSummaries()}
       stations={getActiveStations().map(({ slug, name, count }) => ({ slug, name, count }))}
       lock={{ category: c.slug }}
-      heroImage={here[0]?.images.elevation ? { ...here[0].images.elevation, cutout: true } : here[0]?.images.cover}
+      skyline={c.slug === "residential" ? ["deep-landmark", "ankur-grandeur", "deep-crown"] : here.map((p) => p.slug)}
       stats={[{ value: String(c.count), label: c.count === 1 ? "Project" : "Projects" }]}
       actions={
         c.chips ? (
@@ -96,18 +95,7 @@ function ComingSoon({ title, accent, blurb, crumbs }: { title: string; accent: s
         accent={accent}
         subtitle={blurb}
         crumbs={crumbs}
-        aside={
-          <div className="relative mx-auto hidden w-full max-w-[380px] lg:block">
-            <div className="absolute -inset-4 arch border border-gold-500/40" aria-hidden />
-            <div className="hero-settle relative aspect-[3/4] overflow-hidden arch shadow-2xl shadow-brand-900/20">
-              <Image src="/images/categories/commercial.jpg" alt="Illustration of a Deep Group commercial building" fill preload loading="eager" sizes="380px" className="object-cover" />
-              <div className="absolute inset-0 bg-brand-900/30" />
-              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/90 px-6 py-3 font-display text-2xl whitespace-nowrap text-brand-700 shadow-xl backdrop-blur">
-                Coming soon
-              </span>
-            </div>
-          </div>
-        }
+        photo={{ src: "/images/categories/commercial.jpg", alt: "Illustration of a Deep Group commercial building", badge: "Coming soon" }}
       >
         <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-gold-100 px-4 py-2 text-sm font-semibold text-gold-600">
           <Clock className="size-4" aria-hidden /> Project coming soon

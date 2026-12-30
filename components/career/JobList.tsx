@@ -43,7 +43,7 @@ export function JobList({ jobs, departments: all, empty }: { jobs: Job[]; depart
           <li key={j.slug}>
             <Link
               href={`/career/${j.slug}`}
-              className="group flex flex-col gap-4 rounded-3xl border border-line bg-white p-6 transition-all duration-500 hover:border-gold-500 hover:shadow-[0_30px_60px_-40px_rgba(101,7,39,.45)] md:flex-row md:items-center md:justify-between"
+              className="group flex flex-col gap-4 rounded-3xl border border-line bg-white p-6 transition-all duration-500 hover:border-gold-500 hover:shadow-[0_30px_60px_-40px_--alpha(var(--color-brand-700)/45%)] md:flex-row md:items-center md:justify-between"
             >
               <div>
                 <span className="rounded-full bg-gold-100 px-3 py-1 text-xs font-medium text-gold-600">{j.department}</span>

@@ -14,6 +14,7 @@ import { getActiveStations } from "@/lib/data/stations";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { faqLd, graph } from "@/lib/seo/jsonld";
 import { siteUrl } from "@/lib/utils";
+import { PhotoStrip } from "@/components/ui/PhotoStrip";
 
 export const metadata = buildMetadata({ ...getPageSeo("/channel-partner"), path: "/channel-partner" });
 
@@ -30,7 +31,7 @@ export default function ChannelPartnerPage() {
         accent={cp.hero.titleAccent}
         subtitle={cp.hero.subtitle}
         crumbs={[{ name: "Channel partners", href: "/channel-partner" }]}
-        image={{ src: "/images/projects/deep-sky/towers-sunset.jpg", alt: "", fill: true }}
+        skyline={["deep-vaibhav", "deep-sky", "mahavir-enclave"]}
       >
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="#register" size="lg">
@@ -86,6 +87,8 @@ export default function ChannelPartnerPage() {
         </div>
       </section>
 
+      <PhotoStrip />
+
       <section id="register" className="section-y bg-white">
         <div className="container-x grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
           <div data-reveal="left">
@@ -103,7 +106,7 @@ export default function ChannelPartnerPage() {
               </a>
             </div>
           </div>
-          <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_30px_80px_-40px_rgba(51,3,15,.35)] sm:p-10" data-reveal="right">
+          <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_30px_80px_-40px_--alpha(var(--color-brand-900)/35%)] sm:p-10" data-reveal="right">
             <CpRegistrationForm areas={getActiveStations().map((s) => s.name)} />
           </div>
         </div>

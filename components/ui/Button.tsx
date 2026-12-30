@@ -9,7 +9,7 @@ const base =
   "group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-medium tracking-wide transition-all duration-300 ease-out disabled:pointer-events-none disabled:opacity-60 active:scale-[.98]";
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-700 text-white shadow-[0_10px_30px_-10px_rgba(101,7,39,.55)] hover:bg-brand-800 hover:shadow-[0_14px_34px_-10px_rgba(101,7,39,.7)] hover:-translate-y-0.5",
+    "bg-brand-700 text-white shadow-[0_10px_30px_-10px_--alpha(var(--color-brand-700)/55%)] hover:bg-brand-800 hover:shadow-[0_14px_34px_-10px_--alpha(var(--color-brand-700)/70%)] hover:-translate-y-0.5",
   accent: "border border-gold-500 bg-white/70 text-brand-700 backdrop-blur hover:bg-gold-500 hover:text-white",
   outline: "border border-brand-700/25 text-brand-700 hover:border-brand-700 hover:bg-brand-700 hover:text-white",
   ghost: "text-brand-700 hover:bg-brand-50",

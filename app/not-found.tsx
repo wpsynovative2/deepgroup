@@ -23,17 +23,17 @@ export default function NotFound() {
         </div>
         {/* "404" as an under-construction building */}
         <svg viewBox="0 0 400 300" className="mx-auto w-full max-w-md" aria-hidden>
-          <path d="M20 280h360" stroke="#c9943c" strokeWidth="2" />
+          <path d="M20 280h360" className="stroke-gold-500" strokeWidth="2" />
           {[0, 1, 2].map((i) => (
             <g key={i} transform={`translate(${60 + i * 105} 0)`}>
-              <rect x="0" y={i === 1 ? 70 : 110} width="70" height={i === 1 ? 210 : 170} rx="6" fill={i === 1 ? "#650727" : "#f3d9e1"} />
-              <text x="35" y={i === 1 ? 200 : 220} textAnchor="middle" fontSize="64" fontFamily="var(--font-display)" fill={i === 1 ? "#d9ad62" : "#650727"}>
+              <rect x="0" y={i === 1 ? 70 : 110} width="70" height={i === 1 ? 210 : 170} rx="6" className={i === 1 ? "fill-brand-700" : "fill-brand-100"} />
+              <text x="35" y={i === 1 ? 200 : 220} textAnchor="middle" fontSize="64" fontFamily="var(--font-display)" className={i === 1 ? "fill-gold-400" : "fill-brand-700"}>
                 {i === 1 ? "0" : "4"}
               </text>
             </g>
           ))}
-          <path d="M270 40v70M270 40h110M370 40v30" stroke="#1d1a1b" strokeWidth="3" fill="none" />
-          <path d="M366 70h8v10h-8z" fill="#c9943c" className="animate-float" />
+          <path d="M270 40v70M270 40h110M370 40v30" className="stroke-ink" strokeWidth="3" fill="none" />
+          <path d="M366 70h8v10h-8z" className="animate-float fill-gold-500" />
         </svg>
       </div>
     </section>

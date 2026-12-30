@@ -15,10 +15,10 @@ export function LazyMap({ src, label }: { src: string; label: string }) {
         <button type="button" onClick={() => setLoaded(true)} className="group absolute inset-0 size-full" aria-label={`Load map for ${label}`}>
           {/* stylised map placeholder */}
           <svg viewBox="0 0 400 300" className="absolute inset-0 size-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
-            <rect width="400" height="300" fill="#f3ebdf" />
+            <rect width="400" height="300" className="fill-sand" />
             <path d="M-10 210 C 80 180, 140 240, 220 200 S 360 150, 420 170" stroke="#d7e4ea" strokeWidth="26" fill="none" />
             <path d="M0 90 H400 M0 150 H400 M120 0 V300 M260 0 V300" stroke="#fff" strokeWidth="8" />
-            <path d="M40 0 L 360 300" stroke="#ecd7ae" strokeWidth="12" />
+            <path d="M40 0 L 360 300" className="stroke-gold-200" strokeWidth="12" />
             {[...Array(14)].map((_, i) => (
               <rect key={i} x={(i * 67) % 380} y={(i * 41) % 260} width="34" height="24" rx="4" fill="#e9dfd2" />
             ))}

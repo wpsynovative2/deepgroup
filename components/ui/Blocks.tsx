@@ -18,18 +18,21 @@ export function IconCards({ items, cols = 3, tone = "light" }: { items: IconItem
         <li
           key={it.title}
           data-reveal
+          tabIndex={0}
           style={{ "--d": (i % 4) * 90 } as React.CSSProperties}
           className={cn(
-            "group relative overflow-hidden rounded-3xl border p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-500 hover:shadow-[0_30px_60px_-35px_rgba(101,7,39,.45)]",
+            "fx-card group text-center relative overflow-hidden rounded-3xl border p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-500 hover:shadow-[0_30px_60px_-35px_--alpha(var(--color-brand-700)/45%)]",
             tone === "cream" ? "border-white bg-white" : "border-line bg-cream",
           )}
         >
           <span aria-hidden className="absolute -top-10 -right-10 size-28 rounded-full bg-gold-100 transition-transform duration-700 group-hover:scale-[3.2]" />
-          <span className="relative grid size-14 place-items-center rounded-2xl bg-brand-700 text-gold-400 shadow-lg shadow-brand-900/20 transition group-hover:rotate-6">
-            <Icon name={it.icon} className="size-6" />
+          <span className="fx-bob relative mx-auto grid size-20 place-items-center rounded-3xl bg-brand-700 text-white shadow-lg shadow-brand-900/20">
+            <Icon name={it.icon} className="size-10" />
           </span>
           <h3 className="relative mt-5 text-xl">{it.title}</h3>
-          <p className="relative mt-1.5 text-sm text-muted">{it.text}</p>
+          <div className="fx-more relative">
+            <p className="pt-1.5 text-sm text-muted">{it.text}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -37,25 +40,28 @@ export function IconCards({ items, cols = 3, tone = "light" }: { items: IconItem
 }
 
 /** A real sequence, so numbered steps with a connecting line. */
-export function NumberedProcess({ steps, tone = "light" }: { steps: Array<{ title: string; text: string }>; tone?: "light" | "dark" }) {
+export function NumberedProcess({ steps, tone = "light" }: { steps: Array<{ title: string; text: string; icon: string }>; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   return (
     <ol className="relative grid gap-8 md:grid-cols-4 xl:grid-cols-7">
       <span aria-hidden className={cn("absolute top-7 right-[7%] left-[7%] hidden h-px border-t-2 border-dashed xl:block", dark ? "border-gold-400/40" : "border-gold-500/50")} />
       <span aria-hidden className={cn("absolute top-2 bottom-2 left-7 w-px border-l-2 border-dashed md:hidden", dark ? "border-gold-400/40" : "border-gold-500/50")} />
       {steps.map((s, i) => (
-        <li key={s.title} className="relative flex gap-5 xl:flex-col xl:items-center xl:text-center" data-reveal style={{ "--d": i * 110 } as React.CSSProperties}>
+        <li key={s.title} tabIndex={0} className="group relative flex gap-5 xl:flex-col xl:items-center xl:text-center" data-reveal style={{ "--d": i * 110 } as React.CSSProperties}>
           <span
             className={cn(
-              "relative z-10 grid size-14 shrink-0 place-items-center rounded-full border-2 font-display text-xl transition duration-500 hover:scale-110",
-              dark ? "border-gold-400 bg-brand-800 text-gold-400 hover:bg-gold-500 hover:text-brand-900" : "border-gold-500 bg-white text-brand-700 hover:bg-brand-700 hover:text-gold-400",
+              "relative z-10 grid size-14 shrink-0 place-items-center rounded-full border-2 transition duration-500 group-hover:scale-110",
+              dark ? "border-gold-400 bg-brand-800 text-gold-400 group-hover:bg-gold-500 group-hover:text-brand-900" : "border-gold-500 bg-white text-brand-700 group-hover:bg-brand-700 group-hover:text-white",
             )}
           >
-            {String(i + 1).padStart(2, "0")}
+            <Icon name={s.icon} className="size-6" />
+            <span className="absolute -top-1 -right-1 grid size-6 place-items-center rounded-full bg-gold-500 text-[0.7rem] font-semibold text-white">{i + 1}</span>
           </span>
           <span>
             <span className={cn("block font-display text-lg", dark ? "text-white" : "text-brand-700")}>{s.title}</span>
-            <span className={cn("mt-0.5 block text-sm", dark ? "text-white/65" : "text-muted")}>{s.text}</span>
+            <span className="fx-more">
+              <span className={cn("block pt-0.5 text-sm", dark ? "text-white/65" : "text-muted")}>{s.text}</span>
+            </span>
           </span>
         </li>
       ))}

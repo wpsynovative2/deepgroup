@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SoloBuilding } from "@/components/ui/SoloBuilding";
 import { FitImage } from "@/components/ui/FitImage";
 import { CalendarDays, IndianRupee, LayoutGrid, MapPin, ShieldCheck } from "lucide-react";
 import type { Project } from "@/types";
@@ -10,8 +11,8 @@ import { LeafSprig } from "@/components/decor/Botanical";
 import { formatConfigs, possessionLabel } from "@/lib/utils";
 
 /**
- * Brochure renders are tall portrait shots, so the render sits whole inside an arch frame
- * while a blurred copy of it tints the maroon background.
+ * The cut-out building stands on the bottom edge of the hero and fills its right half, while a
+ * blurred copy of the cover tints the dark background.
  */
 export function ProjectHero({ p, stationName }: { p: Project; stationName: string }) {
   const configs = formatConfigs(p.units.map((u) => u.label));
@@ -26,13 +27,13 @@ export function ProjectHero({ p, stationName }: { p: Project; stationName: strin
   ];
 
   return (
-    <section className="grain relative isolate overflow-hidden bg-brand-900 pt-28 pb-16 text-white md:pt-32 lg:pb-20">
+    <section className="grain relative isolate overflow-hidden bg-brand-900 pt-28 text-white md:pt-32">
       <Image src={p.images.cover.src} alt="" fill sizes="50vw" className="-z-10 scale-125 object-cover opacity-30 blur-2xl" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-900 via-brand-900/90 to-brand-800/70" />
       <LeafSprig className="absolute top-24 -left-8 h-72 w-44 -rotate-12 text-gold-400/15" />
 
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
+      <div className="container-x grid gap-12 lg:grid-cols-2">
+        <div className="self-center lg:pb-20">
           <Breadcrumbs
             tone="light"
             className="hero-rise"
@@ -93,36 +94,17 @@ export function ProjectHero({ p, stationName }: { p: Project; stationName: strin
           </div>
         </div>
 
-        {/* The render, whole, in an arch. A transparent cut-out sits straight on the maroon. */}
-        <div className="relative mx-auto w-full max-w-[420px]">
-          <div aria-hidden className="absolute -inset-4 arch border border-gold-400/40" />
+        {/* The building, whole and unframed, standing on the bottom edge. */}
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[520px] self-end lg:aspect-auto lg:min-h-[620px] lg:max-w-none lg:self-stretch">
           {p.images.elevation ? (
-            <div className="hero-settle relative aspect-[3/4] overflow-hidden arch">
-              <Image
-                src={p.images.elevation.src}
-                alt={p.images.elevation.alt}
-                fill
-                preload
-                loading="eager"
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 420px, 90vw"
-                className="object-contain object-bottom drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]"
-              />
-            </div>
+            <SoloBuilding src={p.images.elevation.src} alt={p.images.elevation.alt} />
           ) : (
-            <div className="hero-settle relative aspect-[3/4] overflow-hidden arch bg-white shadow-2xl shadow-black/40">
-              <FitImage
-                src={p.images.cover.src}
-                alt={p.images.cover.alt}
-                preload
-                loading="eager"
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 420px, 90vw"
-              />
+            <div className="hero-settle absolute inset-0">
+              <FitImage src={p.images.cover.src} alt={p.images.cover.alt} preload loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 600px, 90vw" />
             </div>
           )}
           {p.rera?.[0]?.qr ? (
-            <div className="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl bg-white p-2.5 pr-4 text-ink shadow-xl sm:-left-10">
+            <div className="absolute bottom-4 left-0 z-10 flex items-center gap-3 rounded-2xl bg-white p-2.5 pr-4 text-ink shadow-xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.rera[0].qr} alt={`MahaRERA QR code for ${p.rera[0].number}`} className="size-16 rounded-lg" />
               <span className="text-xs leading-tight">

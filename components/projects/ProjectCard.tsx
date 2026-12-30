@@ -14,7 +14,7 @@ export function ProjectCard({ p, priority, delay = 0, enquire = true }: { p: Pro
     <article
       data-reveal
       style={{ "--d": delay } as React.CSSProperties}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-1 hover:border-gold-500 hover:shadow-[0_30px_60px_-30px_rgba(101,7,39,.35)]"
+      className="fx-card group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-1 hover:border-gold-500 hover:shadow-[0_30px_60px_-30px_--alpha(var(--color-brand-700)/35%)]"
     >
       <div
         className={cn(

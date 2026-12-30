@@ -1,0 +1,101 @@
+/* Site-wide motion and interaction effects. Reduced-motion users get none of the movement
+   (app/globals.css cuts animation and transition durations for them). */
+
+/* Thin reading-progress bar, driven by the page scroll (skipped where unsupported). */
+.fx-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .fx-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    pointer-events: none;
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--color-brand-700), var(--color-gold-400));
+    animation: fx-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes fx-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Cards that lean toward the pointer with a soft glow. Variables are set by <PointerFx />. */
+.fx-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), --alpha(var(--color-gold-400) / 28%), transparent 70%);
+}
+.fx-card:hover::after { opacity: 1; }
+.fx-card:not([data-reveal]),
+.fx-card.is-visible[data-reveal] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.fx-card.is-visible[data-reveal]:hover { transition-delay: 0ms; transition-duration: 0.25s; }
+
+/* Card descriptions stay tucked away until the card is hovered, focused or tapped. */
+.fx-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.45s var(--ease-out-expo), opacity 0.35s;
+}
+.fx-more > * { min-height: 0; overflow: hidden; }
+.group:hover .fx-more,
+.group:focus .fx-more,
+.group:focus-within .fx-more,
+.no-js .fx-more { grid-template-rows: 1fr; opacity: 1; }
+
+/* Icons bob gently, and pop when their card is hovered. */
+.fx-bob { animation: fx-bob 3.6s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 4ms); }
+.group:hover .fx-bob { animation: fx-pop 0.6s var(--ease-out-expo); }
+@keyframes fx-bob {
+  50% { translate: 0 -5px; }
+}
+@keyframes fx-pop {
+  40% { scale: 1.18; rotate: -8deg; }
+}
+
+/* Slow zoom that keeps photos alive. */
+.fx-kenburns { animation: fx-kenburns 18s ease-in-out infinite alternate; }
+@keyframes fx-kenburns {
+  to { scale: 1.1; }
+}
+
+/* Endless photo strip; pauses while the visitor is pointing at it or tabbing through it. */
+.fx-strip { animation: fx-strip 55s linear infinite; }
+.fx-strip:hover, .fx-strip:focus-within { animation-play-state: paused; }
+@keyframes fx-strip {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-strip { animation: none; }
+  .fx-viewport { overflow-x: auto; }
+}
+
+/* Legacy emblem: a light sweeps across the number, and the laurel leaves grow in. */
+.fx-gold-number {
+  background: linear-gradient(105deg, var(--color-brand-700) 38%, var(--color-gold-400) 50%, var(--color-brand-700) 62%) 0 0 / 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-sweep 3.6s ease-in-out infinite;
+}
+@keyframes fx-sweep {
+  from { background-position: 100% 0; }
+  60%, to { background-position: 0% 0; }
+}
+.fx-leaf { animation: fx-leaf 0.7s var(--ease-out-expo) both; }
+@keyframes fx-leaf {
+  from { opacity: 0; scale: 0; }
+}
+.fx-gold-number-dark {
+  background-image: linear-gradient(105deg, var(--color-gold-400) 38%, var(--color-white) 50%, var(--color-gold-400) 62%);
+}

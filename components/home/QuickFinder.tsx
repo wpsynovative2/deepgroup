@@ -26,7 +26,7 @@ export function QuickFinder({ stations, categories }: { stations: StationOption[
       <form
         action="/projects"
         method="get"
-        className="hero-rise mx-auto grid max-w-5xl gap-2 rounded-3xl bg-white p-3 shadow-[0_30px_80px_-30px_rgba(51,3,15,.35)] ring-1 ring-line md:grid-cols-[1fr_1fr_1fr_auto] md:rounded-full md:p-2.5"
+        className="hero-rise mx-auto grid max-w-5xl gap-2 rounded-3xl bg-white p-3 shadow-[0_30px_80px_-30px_--alpha(var(--color-brand-900)/35%)] ring-1 ring-line md:grid-cols-[1fr_1fr_1fr_auto] md:rounded-full md:p-2.5"
         style={{ "--d": 500 } as React.CSSProperties}
         aria-label="Find a project"
       >

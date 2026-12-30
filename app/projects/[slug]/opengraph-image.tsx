@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { getProjectBySlug } from "@/lib/data/projects";
 import { formatPrice } from "@/lib/utils";
+import { THEME_COLORS } from "@/lib/theme";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -28,15 +29,15 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            background: "#650727",
-            borderTop: "4px solid #c9943c",
+            background: THEME_COLORS.band,
+            borderTop: `4px solid ${THEME_COLORS.accent}`,
             padding: "28px 48px",
             color: "white",
           }}
         >
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 52 }}>{p.name}</div>
-            <div style={{ fontSize: 26, color: "#f6ecd9" }}>
+            <div style={{ fontSize: 26, color: THEME_COLORS.tint }}>
               {`${p.location.locality} · ${p.price.onRequest || !p.price.min ? "Price on request" : `from ${formatPrice(p.price.min)}`}`}
             </div>
           </div>

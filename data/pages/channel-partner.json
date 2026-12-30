@@ -15,13 +15,13 @@
     { "icon": "shield-check", "title": "Fair tagging", "text": "Transparent client ownership" }
   ],
   "process": [
-    { "title": "Register", "text": "Fill the form below" },
-    { "title": "Verification", "text": "Documents checked" },
-    { "title": "Empanelment", "text": "Get your CP code" },
-    { "title": "Tag client", "text": "Register your lead" },
-    { "title": "Site visit", "text": "We host your client" },
-    { "title": "Booking", "text": "Client books a unit" },
-    { "title": "Payout", "text": "Brokerage released" }
+    { "icon": "message-square", "title": "Register", "text": "Fill the form below" },
+    { "icon": "file-check", "title": "Verification", "text": "Documents checked" },
+    { "icon": "badge-check", "title": "Empanelment", "text": "Get your CP code" },
+    { "icon": "user-check", "title": "Tag client", "text": "Register your lead" },
+    { "icon": "car", "title": "Site visit", "text": "We host your client" },
+    { "icon": "home", "title": "Booking", "text": "Client books a unit" },
+    { "icon": "wallet", "title": "Payout", "text": "Brokerage released" }
   ],
   "policies": [
     { "q": "Client tagging", "a": "A client is tagged to you when you register them through the CP desk before their first site visit. The tag stays valid for 60 days from the visit." },

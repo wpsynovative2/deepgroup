@@ -111,7 +111,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
         {/* Sticky enquiry card (desktop). Mobile uses the bottom action bar. */}
         <aside className="hidden lg:block" aria-label={`Enquire about ${p.name}`}>
-          <div className="sticky top-40 rounded-3xl border border-line bg-white p-6 shadow-[0_30px_60px_-40px_rgba(51,3,15,.4)]">
+          <div className="sticky top-40 rounded-3xl border border-line bg-white p-6 shadow-[0_30px_60px_-40px_--alpha(var(--color-brand-900)/40%)]">
             <p className="font-script text-3xl text-gold-600">Interested?</p>
             <p className="font-display text-2xl text-brand-700">Enquire about {p.name}</p>
             <p className="mt-1 mb-5 text-sm text-muted">{p.price.onRequest ? "Get prices & availability" : p.price.display}</p>

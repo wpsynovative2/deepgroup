@@ -1,4 +1,4 @@
-import { Building2, CalendarDays, Check, ExternalLink, Handshake, Layers, QrCode, Ruler, ShieldCheck, Trees, Zap, Weight, MoveVertical, Store } from "lucide-react";
+import { Building2, CalendarDays, ExternalLink, Handshake, Layers, QrCode, Ruler, ShieldCheck, Trees, Zap, Weight, MoveVertical, Store } from "lucide-react";
 import type { Project } from "@/types";
 import { getAmenity } from "@/lib/data/content";
 import { Icon } from "@/components/ui/Icon";
@@ -6,6 +6,7 @@ import { CtaButton } from "@/components/ui/CtaButton";
 import { Accordion } from "@/components/ui/Accordion";
 import { Ornament } from "@/components/decor/Ornament";
 import { formatMonth, formatPrice, possessionLabel } from "@/lib/utils";
+import { Highlights } from "@/components/ui/Highlights";
 
 export function DetailHeading({ title, accent, id }: { title: string; accent?: string; id?: string }) {
   return (
@@ -38,20 +39,16 @@ export function ProjectOverview({ p }: { p: Project }) {
       <p className="max-w-2xl font-display text-2xl leading-snug text-ink" data-reveal>
         {p.description ?? p.tagline}
       </p>
-      <ul className="mt-6 flex flex-wrap gap-2" data-reveal>
-        {p.highlights.map((h) => (
-          <li key={h} className="flex items-center gap-1.5 rounded-full bg-gold-100 px-4 py-2 text-sm text-brand-700">
-            <Check className="size-4 text-gold-600" aria-hidden /> {h}
-          </li>
-        ))}
-      </ul>
+      <div data-reveal>
+        <Highlights items={p.highlights} className="mt-8 max-w-xl" />
+      </div>
       <dl className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {facts.map(({ icon: I, label, value }, i) => (
           <div
             key={label}
             data-reveal
             style={{ "--d": i * 60 } as React.CSSProperties}
-            className="group rounded-2xl border border-line bg-white p-5 transition hover:border-gold-500 hover:shadow-lg hover:shadow-brand-900/5"
+            className="fx-card group relative rounded-2xl border border-line bg-white p-5 transition hover:border-gold-500 hover:shadow-lg hover:shadow-brand-900/5"
           >
             <I className="size-6 text-gold-500 transition group-hover:scale-110" strokeWidth={1.4} aria-hidden />
             <dt className="mt-3 text-xs text-muted">{label}</dt>
@@ -115,7 +112,7 @@ export function AmenitiesGrid({ p }: { p: Project }) {
             key={a.id}
             data-reveal
             style={{ "--d": (i % 4) * 70 } as React.CSSProperties}
-            className="group flex flex-col items-center gap-3 rounded-2xl border border-line bg-white p-5 text-center transition hover:-translate-y-1 hover:border-gold-500"
+            className="fx-card group relative flex flex-col items-center gap-3 rounded-2xl border border-line bg-white p-5 text-center transition hover:-translate-y-1 hover:border-gold-500"
           >
             <span className="grid size-14 place-items-center rounded-full bg-gold-100 text-brand-700 transition group-hover:bg-brand-700 group-hover:text-gold-400">
               <Icon name={a.icon} className="size-6" />

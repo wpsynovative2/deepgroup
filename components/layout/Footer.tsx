@@ -4,6 +4,7 @@ import { getNavigation, getSite } from "@/lib/data/content";
 import { getActiveStations } from "@/lib/data/stations";
 import { getNavCategories } from "@/lib/data/projects";
 import { Logo } from "@/components/decor/Logo";
+import { LegacyEmblem } from "@/components/decor/LegacyEmblem";
 import { SocialIcon } from "@/components/decor/SocialIcons";
 import { LeafSprig } from "@/components/decor/Botanical";
 import { CtaButton } from "@/components/ui/CtaButton";
@@ -37,7 +38,10 @@ export function Footer() {
 
         <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.4fr]">
           <div>
-            <Logo plate className="h-24" />
+            <div className="flex items-center gap-4">
+              <Logo plate className="h-24" />
+              <LegacyEmblem years={site.yearsOfSuccess} tone="dark" caption className="w-28" />
+            </div>
             <p className="mt-5 max-w-xs text-sm">
               {site.tagline}. {site.yearsOfSuccess} years of experience building homes and industrial hubs along the Western line.
             </p>

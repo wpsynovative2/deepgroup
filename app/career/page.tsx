@@ -10,6 +10,7 @@ import { ApplicationForm } from "@/components/career/ApplicationForm";
 import { getPage, getPageSeo } from "@/lib/data/content";
 import { getAllJobs, getOpenJobs } from "@/lib/data/jobs";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { PhotoStrip } from "@/components/ui/PhotoStrip";
 
 export const metadata = buildMetadata({ ...getPageSeo("/career"), path: "/career" });
 
@@ -28,7 +29,7 @@ export default function CareerPage() {
         accent={c.hero.titleAccent}
         subtitle={c.hero.subtitle}
         crumbs={[{ name: "Career", href: "/career" }]}
-        image={{ src: "/images/career/team.jpg", alt: "Site team reviewing a construction project" }}
+        photo={{ src: "/images/career/team.jpg", alt: "Site team reviewing a construction project" }}
       >
         {SHOW_OPENINGS && (
           <ButtonLink href="#openings" size="lg">
@@ -75,10 +76,12 @@ export default function CareerPage() {
         </section>
       )}
 
+      <PhotoStrip />
+
       <section id="apply" className="section-y grain bg-cream">
         <div className="container-x max-w-3xl">
           <SectionHeading title="Apply" accent="now" subtitle={c.applyNote} />
-          <div className="mt-10 rounded-[2rem] bg-white p-6 shadow-[0_30px_80px_-40px_rgba(51,3,15,.35)] sm:p-10" data-reveal>
+          <div className="mt-10 rounded-[2rem] bg-white p-6 shadow-[0_30px_80px_-40px_--alpha(var(--color-brand-900)/35%)] sm:p-10" data-reveal>
             <ApplicationForm positions={jobs.map((j) => j.title)} />
           </div>
         </div>

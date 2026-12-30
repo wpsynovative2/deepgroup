@@ -41,10 +41,10 @@ export function Header({ nav, stations, categories, phone, phoneHref }: Props) {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        solid ? "border-b border-line/80 bg-white/90 shadow-[0_8px_30px_-12px_rgba(51,3,15,.15)] backdrop-blur-xl" : "border-b border-transparent bg-transparent",
+        solid ? "border-b border-line/80 bg-white/90 shadow-[0_8px_30px_-12px_--alpha(var(--color-brand-900)/15%)] backdrop-blur-xl" : "border-b border-transparent bg-transparent",
       )}
     >
-      <div className={cn("container-x flex items-center justify-between gap-6 transition-[height] duration-500", scrolled ? "h-[72px]" : "h-[88px]")}>
+      <div className={cn("container-x flex items-center justify-between gap-4 transition-[height] duration-500", scrolled ? "h-[72px]" : "h-[88px]")}>
         <Link href="/" aria-label="Deep Group home" className="shrink-0">
           <Logo priority className={cn("w-auto transition-[height] duration-500", scrolled ? "h-12" : "h-16")} />
         </Link>
@@ -59,7 +59,7 @@ export function Header({ nav, stations, categories, phone, phoneHref }: Props) {
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
-                  "min-h-11 items-center px-3 text-[0.93rem] whitespace-nowrap transition-colors hover:text-brand-700",
+                  "min-h-11 items-center px-3 text-[0.93rem] whitespace-nowrap 2xl:px-2.5 transition-colors hover:text-brand-700",
                   isActive(item.href) ? "text-brand-700" : "text-ink/80",
                   item.collapse ? "hidden xl:flex" : "flex",
                 )}
@@ -76,11 +76,11 @@ export function Header({ nav, stations, categories, phone, phoneHref }: Props) {
         <div className="flex items-center gap-2">
           <a
             href={`tel:${phoneHref}`}
-            className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-ink/80 transition hover:text-brand-700 2xl:flex"
+            className="hidden items-center gap-2 rounded-full px-2 py-2 text-sm whitespace-nowrap text-ink/80 transition hover:text-brand-700 2xl:flex"
           >
             <Phone className="size-4 text-gold-500" aria-hidden /> {phone}
           </a>
-          <CtaButton source="header" className="hidden sm:inline-flex" size="sm">
+          <CtaButton source="header" className="hidden whitespace-nowrap sm:inline-flex" size="sm">
             Enquire now
           </CtaButton>
           <MobileNav nav={nav} stations={stations} categories={categories} isActivePath={pathname} />

@@ -17,6 +17,7 @@ import { getProjectBySlug } from "@/lib/data/projects";
 import { getActiveStations } from "@/lib/data/stations";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { faqLd, graph } from "@/lib/seo/jsonld";
+import { PhotoStrip } from "@/components/ui/PhotoStrip";
 
 export const metadata = buildMetadata({ ...getPageSeo("/redevelopment"), path: "/redevelopment" });
 
@@ -43,7 +44,7 @@ export default function RedevelopmentPage() {
         accent={r.hero.titleAccent}
         subtitle={r.hero.subtitle}
         crumbs={[{ name: "Redevelopment", href: "/redevelopment" }]}
-        image={{ src: "/images/projects/deep-vaibhav/elevation.webp", alt: "", cutout: true }}
+        skyline={["deep-landmark", "deep-vaibhav", "deep-crown"]}
       >
         <ButtonLink href="#feasibility" size="lg">
           {r.hero.cta} <ArrowRight className="size-4" aria-hidden />
@@ -135,7 +136,7 @@ export default function RedevelopmentPage() {
                         src={c.elevation.src}
                         alt={`${c.name}, ${c.location}`}
                         sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
-                        className="origin-bottom drop-shadow-[0_14px_18px_rgba(74,14,30,0.2)] transition duration-1000 group-hover:scale-105"
+                        className="origin-bottom drop-shadow-[0_14px_18px_--alpha(var(--color-brand-800)/20%)] transition duration-1000 group-hover:scale-105"
                       />
                     </div>
                   ) : c.image ? (
@@ -174,6 +175,8 @@ export default function RedevelopmentPage() {
         </div>
       </section>
 
+      <PhotoStrip />
+
       {/* FAQ + form */}
       <section id="feasibility" className="section-y grain bg-sand">
         <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
@@ -181,7 +184,7 @@ export default function RedevelopmentPage() {
             <SectionHeading align="left" title="Common" accent="Questions" />
             <Accordion items={faqs} className="mt-8" />
           </div>
-          <div className="rounded-[2rem] bg-white p-6 shadow-[0_30px_80px_-40px_rgba(51,3,15,.35)] sm:p-10" data-reveal="right">
+          <div className="rounded-[2rem] bg-white p-6 shadow-[0_30px_80px_-40px_--alpha(var(--color-brand-900)/35%)] sm:p-10" data-reveal="right">
             <p className="font-script text-3xl text-gold-600">Let&apos;s meet</p>
             <h2 className="text-3xl">Request A Feasibility Meeting</h2>
             <p className="mt-1 mb-8 text-sm text-muted">

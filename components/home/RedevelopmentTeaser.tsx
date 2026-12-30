@@ -50,7 +50,7 @@ export function RedevelopmentTeaser() {
 
           <ol className="relative mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
             <svg aria-hidden className="absolute top-8 left-[12%] hidden h-2 w-[76%] sm:block" preserveAspectRatio="none" viewBox="0 0 100 2">
-              <line x1="0" y1="1" x2="100" y2="1" stroke="#c9943c" strokeWidth="0.6" strokeDasharray="2 2" className="animate-dash" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 1.5 }} />
+              <line x1="0" y1="1" x2="100" y2="1" strokeWidth="0.6" strokeDasharray="2 2" className="animate-dash stroke-gold-500" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 1.5 }} />
             </svg>
             {r.steps.map((s, i) => (
               <li key={s.title} className="relative flex flex-col items-center text-center" data-reveal style={{ "--d": i * 120 } as React.CSSProperties}>

@@ -15,8 +15,17 @@ import { getAllProjects, getOngoingCount } from "@/lib/data/projects";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { graph } from "@/lib/seo/jsonld";
 import { cn, siteUrl } from "@/lib/utils";
+import { ReadMore } from "@/components/ui/ReadMore";
+import { LegacyEmblem } from "@/components/decor/LegacyEmblem";
+import { PhotoStrip } from "@/components/ui/PhotoStrip";
 
 export const metadata = buildMetadata({ ...getPageSeo("/about-us"), path: "/about-us" });
+
+const JOURNEY = [
+  { icon: "sprout", label: "Small firm" },
+  { icon: "building", label: "30+ projects" },
+  { icon: "trending-up", label: "Next generation" },
+];
 
 export default function AboutPage() {
   const about = getPage("about");
@@ -34,11 +43,20 @@ export default function AboutPage() {
         })}
       />
       <PageHero
-        title={about.hero.title}
+        title={
+          <span className="mb-3 flex items-center gap-3 md:gap-6">
+            <LegacyEmblem years={site.yearsOfSuccess} className="w-28 md:w-48" />
+            <span className="text-[1.8rem] md:text-[1em]">
+              Years{" "}
+              <br />
+              Of Legacy
+            </span>
+          </span>
+        }
         accent={about.hero.titleAccent}
         subtitle={about.hero.subtitle}
         crumbs={[{ name: "About us", href: "/about-us" }]}
-        image={{ src: "/images/about/towers-portrait.jpg", alt: "Deep Group towers rising above the pool deck", fill: true }}
+        skyline={["deep-landmark", "ankur-grandeur", "deep-crown"]}
       />
 
       {/* Story + stats */}
@@ -53,13 +71,28 @@ export default function AboutPage() {
                 <FitImage cutout src="/images/projects/deep-sky/elevation.webp" alt="Deep Sky, Yashwant Smart City, Vasai East" sizes="(min-width: 1024px) 270px, 45vw" />
               </div>
             </div>
-            <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 rounded-3xl bg-brand-700 px-7 py-5 text-center text-white shadow-2xl">
-              <p className="font-display text-5xl leading-none text-gold-400">{site.yearsOfSuccess}</p>
-              <p className="mt-1 text-xs tracking-[0.2em] uppercase">Years of experience</p>
-            </div>
+          <div className="absolute -bottom-10 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center rounded-[1.75rem] bg-white px-4 pt-3 pb-3 shadow-xl shadow-brand-900/20">
+            <LegacyEmblem years={site.yearsOfSuccess} caption className="w-28 md:w-36" />
+            <span className="font-display text-sm tracking-[0.2em] text-ink uppercase">of Legacy</span>
+          </div>
           </div>
           <div>
-            <SectionHeading align="left" title={about.story.title} subtitle={about.story.body} />
+            <SectionHeading align="left" title={about.story.title}>
+              <ul className="mt-8 flex items-center gap-3">
+                {JOURNEY.map(({ icon, label }, i) => (
+                  <li key={label} className="group flex flex-1 items-center gap-3 last:flex-none">
+                    <span className="flex flex-col items-center gap-2 text-center" style={{ "--d": i * 90 } as React.CSSProperties}>
+                      <span className="fx-bob grid size-16 place-items-center rounded-full bg-brand-700 text-white">
+                        <Icon name={icon} className="size-7" />
+                      </span>
+                      <span className="text-xs text-muted">{label}</span>
+                    </span>
+                    {i < JOURNEY.length - 1 ? <span aria-hidden className="mb-6 flex-1 border-t-2 border-dashed border-gold-500" /> : null}
+                  </li>
+                ))}
+              </ul>
+              <ReadMore label="Read our story">{about.story.body}</ReadMore>
+            </SectionHeading>
             <dl className="mt-10 grid grid-cols-2 gap-4">
               {about.stats.map((s, i) => (
                 <div key={s.label} className="rounded-2xl border border-line bg-cream p-5" data-reveal style={{ "--d": i * 90 } as React.CSSProperties}>
@@ -74,6 +107,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <PhotoStrip />
 
       {/* Priorities */}
       <section className="grain relative bg-sand section-y">
@@ -125,7 +160,7 @@ export default function AboutPage() {
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-700 text-gold-400">
                   <Icon name={c.icon} className="size-5" />
                 </span>
-                <span>
+                <span className="text-[1.8rem] md:text-[1em]">
                   <span className="block font-display text-xl text-brand-700">{c.title}</span>
                   <span className="text-sm text-muted">{c.text}</span>
                 </span>

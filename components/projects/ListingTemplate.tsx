@@ -15,7 +15,8 @@ type Props = {
   projects: ProjectSummary[];
   stations: StationOption[];
   lock?: { station?: string; category?: Category };
-  heroImage?: { src: string; alt: string; cutout?: boolean };
+  /** Project slugs for the buildings in the hero. */
+  skyline?: string[];
   stats?: Array<{ value: string; label: string }>;
   /** Extra hero content under the stats, e.g. chips and a CTA. */
   actions?: ReactNode;
@@ -23,12 +24,12 @@ type Props = {
   ld?: object[];
 };
 
-export function ListingTemplate({ title, accent, subtitle, crumbs, projects, stations, lock, heroImage, stats, actions, after, ld = [] }: Props) {
+export function ListingTemplate({ title, accent, subtitle, crumbs, projects, stations, lock, skyline, stats, actions, after, ld = [] }: Props) {
   const scoped = projects.filter((p) => (!lock?.station || p.station === lock.station) && (!lock?.category || p.categories.includes(lock.category)));
   return (
     <>
       <JsonLd data={graph(itemListLd(scoped.map((p) => p.slug)), ...ld)} />
-      <PageHero title={title} accent={accent} subtitle={subtitle} crumbs={crumbs} image={heroImage}>
+      <PageHero title={title} accent={accent} subtitle={subtitle} crumbs={crumbs} skyline={skyline}>
         {stats ? (
           <dl className="flex flex-wrap gap-3">
             {stats.map((s) => (

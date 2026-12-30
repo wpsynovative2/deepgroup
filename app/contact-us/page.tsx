@@ -63,7 +63,7 @@ export default function ContactPage() {
 
       <section className="section-y bg-white">
         <div className="container-x grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_30px_80px_-40px_rgba(51,3,15,.35)] sm:p-10" data-reveal="left">
+          <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_30px_80px_-40px_--alpha(var(--color-brand-900)/35%)] sm:p-10" data-reveal="left">
             <h2 className="mb-8 text-3xl md:text-4xl">{c.formTitle}</h2>
             <LeadForm projects={getAllProjects().map((p) => p.name)} intent="enquiry" submitLabel="Send message" />
           </div>

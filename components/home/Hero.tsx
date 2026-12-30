@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Building2 } from "lucide-react";
-import { getPage } from "@/lib/data/content";
+import { getPage, getSite } from "@/lib/data/content";
+import { LegacyEmblem } from "@/components/decor/LegacyEmblem";
 import { ButtonLink } from "@/components/ui/Button";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { RotatingBadge } from "@/components/decor/RotatingBadge";
@@ -12,11 +13,11 @@ type Props = { stations: StationOption[]; categories: Array<{ slug: string; coun
 
 export function Hero({ stations, categories, projectCount }: Props) {
   const { hero } = getPage("home");
-  // The last word gets its own span so the gold home theme can enlarge it; unstyled otherwise.
+  // The last word gets its own span so the gold theme can enlarge it; unstyled otherwise.
   const accentWords = hero.titleAccent.trim().split(" ");
   const accentLast = accentWords.pop();
   return (
-    <section className="relative bg-white">
+    <section data-home-hero className="relative bg-white">
       <div className="relative flex min-h-[760px] flex-col overflow-hidden md:min-h-[860px] lg:h-[max(100svh,940px)] lg:max-h-[1040px]">
         {/* Photo: the top of hero.jpg fades to white, so the headline sits on white with no overlay. */}
         <div className="absolute inset-x-0 bottom-0 h-[62%] sm:h-[72%] lg:h-full">
@@ -29,7 +30,7 @@ export function Hero({ stations, categories, projectCount }: Props) {
               fetchPriority="high"
               quality={85}
               sizes="100vw"
-              className="object-cover object-[50%_85%] lg:object-bottom"
+              className="fx-kenburns origin-bottom object-cover object-[50%_85%] lg:object-bottom"
             />
           </div>
           {/* soft white wash to guarantee a clean top edge on every crop */}
@@ -45,6 +46,10 @@ export function Hero({ stations, categories, projectCount }: Props) {
           className="pointer-events-none absolute top-16 left-1/2 h-[560px] w-[min(1100px,120%)] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,.95)_0%,rgba(255,255,255,.8)_40%,rgba(255,255,255,0)_70%)]"
         />
         <div className="container-x relative flex flex-col items-center pt-32 text-center md:pt-36">
+          <div className="hero-rise mb-3 flex flex-col items-center xl:absolute xl:top-32 xl:left-0 xl:mb-0 xl:bg-[radial-gradient(closest-side,rgb(255_255_255/0.95)_62%,transparent)] xl:px-8 xl:py-8">
+            <LegacyEmblem years={getSite().yearsOfSuccess} caption className="w-24 xl:w-44" />
+            <span className="font-display text-sm tracking-[0.2em] text-ink uppercase xl:mt-1 xl:text-lg">of Legacy</span>
+          </div>
           <h1 className="hero-rise text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]" style={{ "--d": 120 } as React.CSSProperties}>
             {hero.title}
             <span className="mt-1 block font-script text-[1.25em] leading-[1.05] font-normal text-gold-600">

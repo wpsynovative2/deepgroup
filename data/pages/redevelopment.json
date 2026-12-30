@@ -21,13 +21,13 @@
     { "value": "MahaRERA", "label": "Registered Projects" }
   ],
   "process": [
-    { "title": "Society Resolution", "text": "General body passes resolution" },
-    { "title": "Feasibility & PMC", "text": "Appoint PMC, study feasibility" },
-    { "title": "Developer Selection", "text": "Tender and transparent selection" },
-    { "title": "Agreement", "text": "Development agreement signed" },
-    { "title": "Approvals", "text": "Plans approved by authorities" },
-    { "title": "Construction", "text": "Members vacate, we build" },
-    { "title": "Possession", "text": "Move into your new home" }
+    { "icon": "users", "title": "Society Resolution", "text": "General body passes resolution" },
+    { "icon": "lightbulb", "title": "Feasibility & PMC", "text": "Appoint PMC, study feasibility" },
+    { "icon": "handshake", "title": "Developer Selection", "text": "Tender and transparent selection" },
+    { "icon": "file-check", "title": "Agreement", "text": "Development agreement signed" },
+    { "icon": "badge-check", "title": "Approvals", "text": "Plans approved by authorities" },
+    { "icon": "hard-hat", "title": "Construction", "text": "Members vacate, we build" },
+    { "icon": "key-round", "title": "Possession", "text": "Move into your new home" }
   ],
   "processNote": "Follows the Maharashtra Government's Section 79A guidelines for cooperative housing societies.",
   "transparency": [

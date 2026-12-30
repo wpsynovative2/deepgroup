@@ -14,10 +14,13 @@ import { getActiveStations } from "@/lib/data/stations";
 import { getAllProjects, getNavCategories } from "@/lib/data/projects";
 import { graph, organizationLd, websiteLd } from "@/lib/seo/jsonld";
 import { siteUrl } from "@/lib/utils";
+import { SiteTheme } from "@/components/theme/SiteTheme";
+import { THEME_COLORS } from "@/lib/theme";
+import { PointerFx } from "@/components/decor/PointerFx";
 
 const marcellus = Marcellus({ variable: "--font-marcellus", weight: "400", subsets: ["latin"], display: "swap" });
 const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"], display: "swap" });
-const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", weight: "500",subsets: ["latin"], display: "swap" });
+const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", weight: ["500", "700"], subsets: ["latin"], display: "swap" });
 
 const seo = getSeo();
 
@@ -34,7 +37,7 @@ export const metadata: Metadata = {
   other: { "geo.region": "IN-MH", "geo.placename": "Virar" },
 };
 
-export const viewport: Viewport = { themeColor: "#650727" };
+export const viewport: Viewport = { themeColor: THEME_COLORS.primary };
 
 const GTM = process.env.NEXT_PUBLIC_GTM_ID;
 
@@ -62,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <SiteTheme />
         <JsonLd data={graph(organizationLd(site), websiteLd(site))} />
         <LeadModalProvider projects={projectNames}>
           <Header nav={nav.main} stations={stations} categories={categories} phone={site.phone} phoneHref={site.phoneHref} />
@@ -71,6 +75,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <WhatsAppFab whatsapp={site.whatsapp} />
         </LeadModalProvider>
         <RevealObserver />
+        <PointerFx />
+        <div aria-hidden className="fx-progress" />
       </body>
     </html>
   );

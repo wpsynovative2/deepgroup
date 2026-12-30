@@ -12,6 +12,14 @@ import { faqLd } from "@/lib/seo/jsonld";
 
 export const dynamicParams = false;
 
+/** Hero buildings per station, ordered so the wide renders stand in front. */
+const HERO: Record<string, string[]> = {
+  virar: ["ankur-grandeur"],
+  nallasopara: ["deep-landmark", "deep-vaibhav", "deep-crown"],
+  "vasai-road": ["mahavir-enclave", "deep-sky"],
+  "mira-road": ["sky-industrial-hub"],
+};
+
 export function generateStaticParams() {
   return getActiveStations().map((s) => ({ station: s.slug }));
 }
@@ -50,7 +58,7 @@ export default async function StationPage({ params }: PageProps<"/projects/stati
       projects={getProjectSummaries()}
       stations={stations}
       lock={{ station: s.slug }}
-      heroImage={here[0]?.images.elevation ? { ...here[0].images.elevation, cutout: true } : here[0]?.images.cover}
+      skyline={HERO[s.slug] ?? here.map((p) => p.slug)}
       stats={[
         { value: String(s.count), label: s.count === 1 ? "Project" : "Projects" },
         { value: `${s.line} line`, label: "Railway" },

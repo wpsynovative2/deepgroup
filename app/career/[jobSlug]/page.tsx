@@ -45,7 +45,6 @@ export default async function JobPage({ params }: PageProps<"/career/[jobSlug]">
           { name: "Career", href: "/career" },
           { name: j.title, href: `/career/${j.slug}` },
         ]}
-        image={{ src: "/images/redevelopment/tower.jpg", alt: "" }}
       >
         <ul className="flex flex-wrap gap-2">
           {meta.map(({ icon: I, label }) => (
@@ -75,7 +74,7 @@ export default async function JobPage({ params }: PageProps<"/career/[jobSlug]">
               </div>
             ))}
           </div>
-          <div id="apply" className="h-fit rounded-[2rem] border border-line bg-white p-6 shadow-[0_30px_80px_-40px_rgba(51,3,15,.35)] sm:p-10 lg:sticky lg:top-28">
+          <div id="apply" className="h-fit rounded-[2rem] border border-line bg-white p-6 shadow-[0_30px_80px_-40px_--alpha(var(--color-brand-900)/35%)] sm:p-10 lg:sticky lg:top-28">
             <p className="font-script text-3xl text-gold-600">Interested?</p>
             <h2 className="mb-8 text-3xl">Apply for this role</h2>
             <ApplicationForm positions={getOpenJobs().map((x) => x.title)} defaultPosition={j.title} />

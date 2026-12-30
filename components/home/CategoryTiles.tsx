@@ -35,7 +35,7 @@ export function CategoryTiles() {
               href={`/projects/type/${c.slug}`}
               data-reveal
               style={{ "--d": i * 120 } as React.CSSProperties}
-              className="group relative isolate flex min-h-[340px] flex-col items-center overflow-hidden rounded-[1.75rem] border border-white bg-white p-8 text-center shadow-[0_20px_50px_-30px_rgba(51,3,15,.35)] transition-all duration-500 hover:-translate-y-2"
+              className="fx-card group relative isolate flex min-h-[340px] flex-col items-center overflow-hidden rounded-[1.75rem] border border-white bg-white p-8 text-center shadow-[0_20px_50px_-30px_--alpha(var(--color-brand-900)/35%)] transition-all duration-500 hover:-translate-y-2"
             >
               {/* image reveals on hover */}
               <Image

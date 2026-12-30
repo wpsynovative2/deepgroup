@@ -30,7 +30,7 @@ export function HomeContact({ projects }: { projects: string[] }) {
           <div aria-hidden className="absolute -bottom-6 left-4 size-32 text-gold-500/40 dot-grid" />
         </div>
 
-        <div className="rounded-[2rem] bg-white p-6 shadow-[0_30px_80px_-40px_rgba(51,3,15,.35)] ring-1 ring-line sm:p-10" data-reveal="right">
+        <div className="rounded-[2rem] bg-white p-6 shadow-[0_30px_80px_-40px_--alpha(var(--color-brand-900)/35%)] ring-1 ring-line sm:p-10" data-reveal="right">
           <Ornament className="mb-4 text-gold-500" />
           <h2 className="text-[2rem] leading-[1.1] md:text-[2.5rem]">
             {contact.title} <span className="font-script text-[1.35em] font-normal text-gold-600">{contact.titleAccent}</span>

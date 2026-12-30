@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, CheckCircle2, Layers, LayoutGrid, MapPin } from "lucide-react";
+import { ArrowRight, CalendarDays, Layers, LayoutGrid, MapPin } from "lucide-react";
 import type { ProjectSummary } from "@/types";
 import { getPage } from "@/lib/data/content";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -7,6 +7,7 @@ import { Carousel } from "@/components/ui/Carousel";
 import { FitImage } from "@/components/ui/FitImage";
 import { StatusBadge } from "@/components/ui/Badge";
 import { CompletionBar } from "@/components/ui/Completion";
+import { Highlights } from "@/components/ui/Highlights";
 
 export type SpotlightProject = ProjectSummary & { overview: string; floors?: string };
 
@@ -51,7 +52,7 @@ function Spotlight({ p }: { p: SpotlightProject }) {
               src={p.elevation.src}
               alt={p.elevation.alt}
               sizes="(min-width: 1024px) 640px, 100vw"
-              className="origin-bottom drop-shadow-[0_18px_24px_rgba(74,14,30,0.22)] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+              className="origin-bottom drop-shadow-[0_18px_24px_--alpha(var(--color-brand-800)/22%)] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
             />
           </div>
         ) : (
@@ -72,18 +73,9 @@ function Spotlight({ p }: { p: SpotlightProject }) {
           </Link>
         </h3>
 
-        <p className="mt-6 font-script text-3xl text-gold-600">Overview</p>
-        <p className="mt-1 text-muted">{p.overview}</p>
+        <p className="mt-3 line-clamp-2 text-muted">{p.overview}</p>
 
-        {p.highlights.length ? (
-          <ul className="mt-6 grid gap-2">
-            {p.highlights.map((h) => (
-              <li key={h} className="flex items-center gap-2 text-sm text-ink">
-                <CheckCircle2 className="size-4 shrink-0 text-gold-500" aria-hidden /> {h}
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        {p.highlights.length ? <Highlights items={p.highlights} className="mt-6" /> : null}
 
         <dl className="mt-8 grid grid-cols-2 gap-3">
           {facts.map(({ icon: I, label, value }) => (

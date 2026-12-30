@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Cormorant_Garamond, Instrument_Sans, Marcellus } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -18,9 +18,10 @@ import { SiteTheme } from "@/components/theme/SiteTheme";
 import { THEME_COLORS } from "@/lib/theme";
 import { PointerFx } from "@/components/decor/PointerFx";
 
-const marcellus = Marcellus({ variable: "--font-marcellus", weight: "400", subsets: ["latin"], display: "swap" });
-const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"], display: "swap" });
-const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", weight: ["500", "700"], subsets: ["latin"], display: "swap" });
+// Fonts are committed in app/fonts so the build never has to fetch them from Google.
+const marcellus = localFont({ src: "./fonts/marcellus.woff2", variable: "--font-marcellus", weight: "400", display: "swap", adjustFontFallback: "Times New Roman" });
+const instrument = localFont({ src: "./fonts/instrument-sans.woff2", variable: "--font-instrument", weight: "400 700", display: "swap" });
+const cormorant = localFont({ src: "./fonts/cormorant-garamond.woff2", variable: "--font-cormorant", weight: "500 700", display: "swap", adjustFontFallback: "Times New Roman" });
 
 const seo = getSeo();
 

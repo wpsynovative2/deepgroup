@@ -28,7 +28,7 @@ This document is the single source of truth for how the site is structured, how 
 | Spam protection | Google reCAPTCHA v3 + honeypot + time trap + rate limit | Verified server-side |
 | Lead storage | Google Apps Script web app → Google Sheet | Script URL never exposed to the browser |
 | Images | `next/image` (AVIF/WebP) | |
-| Fonts | `next/font/google` (self-hosted at build) | |
+| Fonts | `next/font/local` (woff2 files in `app/fonts`) | |
 | Icons | `lucide-react` | |
 | Carousel / gallery | `embla-carousel-react` + `yet-another-react-lightbox` | Both small, accessible |
 | Analytics | Google Tag Manager (GA4, Meta Pixel via GTM) | Loaded with `next/script` `afterInteractive` |

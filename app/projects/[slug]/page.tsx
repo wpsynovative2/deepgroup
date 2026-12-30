@@ -51,8 +51,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const nav = [
     { id: "overview", label: "Overview" },
     ...(p.units.length ? [{ id: "configurations", label: "Configurations" }] : []),
-    { id: "amenities", label: "Amenities" },
     ...(pano ? [{ id: "view-360", label: "360° view" }] : []),
+    { id: "amenities", label: "Amenities" },
     ...(p.images.gallery.length ? [{ id: "gallery", label: "Gallery" }] : []),
     ...(p.images.floorPlans.length ? [{ id: "floor-plans", label: "Floor plans" }] : []),
     { id: "location", label: "Location" },
@@ -70,7 +70,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <div className="grid min-w-0 gap-20">
           <ProjectOverview p={p} />
           <ConfigurationTable p={p} />
-          <AmenitiesGrid p={p} />
           {pano ? (
             <section id="view-360" className="scroll-mt-40">
               <DetailHeading title="360° aerial" accent="view" />
@@ -88,6 +87,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               />
             </section>
           ) : null}
+          <AmenitiesGrid p={p} />
           {p.images.gallery.length ? (
             <section id="gallery" className="scroll-mt-40">
               <DetailHeading title="Gallery" />

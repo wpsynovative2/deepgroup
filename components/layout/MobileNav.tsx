@@ -54,15 +54,21 @@ export function MobileNav({ nav, stations, categories, isActivePath }: Props) {
             {nav.map((item) =>
               item.dropdown ? (
                 <div key={item.href} className="border-b border-line">
-                  <button
-                    type="button"
-                    aria-expanded={projectsOpen}
-                    onClick={() => setProjectsOpen((o) => !o)}
-                    className="flex min-h-12 w-full items-center justify-between py-3 font-display text-xl text-brand-700"
-                  >
-                    {item.label}
-                    <ChevronDown className={cn("size-5 text-gold-500 transition-transform", projectsOpen && "rotate-180")} aria-hidden />
-                  </button>
+                  {/* The word opens the projects page; the arrow expands the list. */}
+                  <div className="flex items-center justify-between">
+                    <Link href="/projects" onClick={() => ref.current?.close()} className="flex min-h-12 flex-1 items-center py-3 font-display text-xl text-brand-700">
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label="Show project menu"
+                      aria-expanded={projectsOpen}
+                      onClick={() => setProjectsOpen((o) => !o)}
+                      className="grid size-12 place-items-center"
+                    >
+                      <ChevronDown className={cn("size-5 text-gold-500 transition-transform", projectsOpen && "rotate-180")} aria-hidden />
+                    </button>
+                  </div>
                   <div className={cn("grid transition-[grid-template-rows] duration-300", projectsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                     <div className="overflow-hidden">
                       <p className="mt-1 text-xs font-semibold text-gold-600">By station</p>

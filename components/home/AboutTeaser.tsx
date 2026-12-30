@@ -1,4 +1,4 @@
-import { FitImage } from "@/components/ui/FitImage";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { getPage, getSite } from "@/lib/data/content";
 import { LegacyEmblem } from "@/components/decor/LegacyEmblem";
@@ -14,19 +14,14 @@ export function AboutTeaser() {
   return (
     <section className="section-y relative overflow-hidden bg-white">
       <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        {/* Visual: arch photo, offset second photo, years badge */}
+        {/* Visual: family photo with the years emblem */}
         <div className="relative mx-auto w-full max-w-[520px]" data-reveal="left">
           <div aria-hidden className="absolute -top-6 -left-6 size-40 text-gold-500/40 dot-grid" />
           <LeafSprig className="absolute -bottom-10 -left-14 z-10 h-56 w-36 -rotate-12 text-brand-700/40" />
-          <div className="relative ml-auto aspect-[4/5] w-[78%] overflow-hidden arch shadow-2xl shadow-brand-900/15">
-            <FitImage src="/images/about/towers-portrait.jpg" alt="Deep Group towers rising above the pool deck" sizes="(min-width: 1024px) 400px, 78vw" />
+          <div className="relative aspect-[10/9] w-full overflow-hidden arch shadow-2xl shadow-brand-900/15">
+            <Image src="/images/about/family-home.jpg" alt="A family at home together" fill sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
           </div>
-          <div className="absolute bottom-10 left-0 aspect-square w-[42%] overflow-hidden rounded-[1.5rem] border-[6px] border-white bg-cream shadow-xl">
-            <div className="absolute inset-x-2 top-3 bottom-0">
-              <FitImage cutout src="/images/projects/ankur-grandeur/elevation.webp" alt="Ankur Grandeur tower, Nalasopara East" sizes="220px" />
-            </div>
-          </div>
-          <div className="absolute top-6 left-0 z-10 flex flex-col items-center rounded-[1.75rem] bg-white px-4 pt-3 pb-3 shadow-xl shadow-brand-900/20">
+          <div className="absolute -bottom-10 -left-2 z-10 flex flex-col items-center rounded-[1.75rem] bg-white px-4 pt-3 pb-3 shadow-xl shadow-brand-900/20">
             <LegacyEmblem years={getSite().yearsOfSuccess} caption className="w-28 md:w-36" />
             <span className="font-display text-sm tracking-[0.2em] text-ink uppercase">of Legacy</span>
           </div>

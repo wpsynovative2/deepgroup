@@ -1,6 +1,7 @@
 import { FitImage } from "@/components/ui/FitImage";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { IconCards } from "@/components/ui/Blocks";
@@ -14,7 +15,7 @@ import { getPage, getPageSeo, getSite } from "@/lib/data/content";
 import { getAllProjects, getOngoingCount } from "@/lib/data/projects";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { graph } from "@/lib/seo/jsonld";
-import { cn, siteUrl } from "@/lib/utils";
+import { siteUrl } from "@/lib/utils";
 import { ReadMore } from "@/components/ui/ReadMore";
 import { LegacyEmblem } from "@/components/decor/LegacyEmblem";
 import { PhotoStrip } from "@/components/ui/PhotoStrip";
@@ -126,24 +127,35 @@ export default function AboutPage() {
       <section className="section-y bg-white">
         <div className="container-x">
           <SectionHeading title="Building" accent="Now" subtitle={`${current.length} current projects across the Western line.`} />
-          <ul className="no-scrollbar -mx-5 mt-12 flex snap-x gap-4 overflow-x-auto px-5 pb-4 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0">
-            {current.map((p, i) => (
-              <li key={p.slug} className="w-44 shrink-0 snap-start lg:w-auto" data-reveal style={{ "--d": i * 70 } as React.CSSProperties}>
-                <Link href={`/projects/${p.slug}`} className="group block">
-                  <span className={cn("relative block aspect-[3/4] overflow-hidden arch-sm", p.images.elevation && "bg-cream")}>
-                    {p.images.elevation ? (
-                      <FitImage cutout src={p.images.elevation.src} alt={p.images.elevation.alt} sizes="180px" className="origin-bottom transition duration-700 group-hover:scale-105" />
-                    ) : (
-                      <FitImage src={p.images.cover.src} alt={p.images.cover.alt} sizes="180px" className="transition duration-700 group-hover:scale-105" />
-                    )}
-                    <span className="absolute inset-0 bg-gradient-to-t from-brand-900/70 to-transparent opacity-0 transition group-hover:opacity-100" />
-                    <ArrowUpRight className="absolute right-3 bottom-3 size-5 text-white opacity-0 transition group-hover:opacity-100" aria-hidden />
-                  </span>
-                  <span className="mt-3 block font-display text-lg leading-tight text-brand-700">{p.name}</span>
-                  <span className="text-xs text-muted">{p.location.locality}</span>
-                </Link>
-              </li>
-            ))}
+          {/* Wraps and centres, so a short last row never hangs on the left. */}
+          <ul className="mt-12 flex flex-wrap justify-center gap-y-12">
+            {current.map((p, i) => {
+              const image = p.images.elevation ?? p.images.cover;
+              return (
+                <li key={p.slug} className="w-1/2 lg:w-1/4" data-reveal style={{ "--d": (i % 4) * 90 } as React.CSSProperties}>
+                  <Link href={`/projects/${p.slug}`} className="group block text-center">
+                    {/* No card: the building stands on a gold ground line, sized to the image so the fade meets its edges. */}
+                    <span className="relative flex h-60 items-end justify-center px-2 sm:h-80 lg:h-96">
+                      <span className="absolute inset-x-6 top-1/4 bottom-0 rounded-t-full bg-gradient-to-t from-gold-500/25 to-transparent opacity-0 blur-2xl transition duration-500 group-hover:opacity-100" />
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={1400}
+                        height={1800}
+                        sizes="(min-width: 1024px) 300px, 50vw"
+                        className="relative h-auto max-h-full w-auto max-w-full origin-bottom transition duration-700 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] group-hover:scale-105"
+                      />
+                    </span>
+                    <span className="block h-px bg-gradient-to-r from-transparent via-gold-500 to-transparent" />
+                    <span className="mt-4 block px-2 font-display text-xl leading-tight text-brand-700 md:text-2xl">{p.name}</span>
+                    <span className="mt-1 flex items-center justify-center gap-1 px-2 text-xs text-muted">
+                      <MapPin className="size-3.5 shrink-0 text-gold-600" aria-hidden />
+                      {p.location.locality}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

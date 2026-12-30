@@ -19,6 +19,7 @@ type Props = {
 export function NavProjectsDropdown({ stations, categories, active }: Props) {
   const [open, setOpen] = useState(false);
   const id = useId();
+  const root = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -34,7 +35,7 @@ export function NavProjectsDropdown({ stations, categories, active }: Props) {
   useEffect(() => {
     if (!open) return;
     const onDoc = (e: MouseEvent) => {
-      if (!panel.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node)) setOpen(false);
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("mousedown", onDoc);
     return () => document.removeEventListener("mousedown", onDoc);
@@ -61,19 +62,30 @@ export function NavProjectsDropdown({ stations, categories, active }: Props) {
   };
 
   return (
-    <div className="relative" onMouseEnter={show} onMouseLeave={hideSoon} onKeyDown={onKeyDown}>
-      <button
-        ref={btn}
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((o) => !o)}
+    <div ref={root} className="relative flex items-center" onMouseEnter={show} onMouseLeave={hideSoon} onKeyDown={onKeyDown}>
+      {/* The word opens the projects page; the arrow beside it opens the menu for touch and keyboard. */}
+      <Link
+        href="/projects"
+        onClick={() => setOpen(false)}
         className={cn(
-          "flex min-h-11 items-center gap-1 px-3 text-[0.93rem] whitespace-nowrap transition-colors hover:text-brand-700",
+          "flex min-h-11 items-center pl-3 text-[0.93rem] whitespace-nowrap transition-colors hover:text-brand-700",
           active ? "text-brand-700" : "text-ink/80",
         )}
       >
         <span className={cn("link-draw", active && "[background-size:100%_1px]")}>Projects</span>
+      </Link>
+      <button
+        ref={btn}
+        type="button"
+        aria-label="Show project menu"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className={cn(
+          "flex min-h-11 items-center pr-3 pl-1 transition-colors hover:text-brand-700",
+          active ? "text-brand-700" : "text-ink/80",
+        )}
+      >
         <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} aria-hidden />
       </button>
 
